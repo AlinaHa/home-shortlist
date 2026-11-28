@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- frame-runtime --><!-- /frame-runtime -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>Our home shortlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --head:#F6F7F9; --ink:#1B2433; --muted:#5B6678; --line:#E3E7EC;
+  --north:#2F5FA8; --south:#2E8B6E; --link:#2F5FA8;
+  --best:#1F7A5C; --best-bg:#E1F2EA; --ok:#2F6FB5; --ok-bg:#E3EDF8;
+  --mid:#A86F0B; --mid-bg:#FBF0D9; --bad:#B23A34; --bad-bg:#F8E3E1;
+  color-scheme:light only; box-sizing:border-box; background:#FFFFFF;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px); background:#FFFFFF; min-height:100%}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px; margin:0 auto; padding:28px 18px 48px}
+header h1{font-size:1.65rem; font-weight:700; margin:0 0 14px}
+.route{display:flex; align-items:center; gap:10px; font-size:.9rem; margin-bottom:18px; flex-wrap:wrap}
+.route .pin{display:flex; align-items:center; gap:6px; font-weight:600}
+.route .dot{width:10px; height:10px; border-radius:50%}
+.route .n{color:var(--north)} .route .n .dot{background:var(--north)}
+.route .s{color:var(--south)} .route .s .dot{background:var(--south)}
+.route .track{flex:1; min-width:40px; height:2px; background:linear-gradient(90deg,var(--north),var(--south)); border-radius:2px}
+.lede{color:var(--muted); margin:0 0 22px; max-width:64ch}
+.filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.filters button{font:inherit; font-size:.88rem; padding:6px 13px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--north); outline-offset:2px}
+.legend{font-size:.84rem; color:var(--muted); margin:6px 0 30px; line-height:1.9}
+.legend b{font-weight:600}
+section{margin-bottom:40px}
+section h2{font-size:1.15rem; margin:0 0 2px; font-weight:700}
+section .sub{font-size:.86rem; color:var(--muted); margin:0 0 12px}
+.scroll{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+table{width:100%; border-collapse:collapse; min-width:620px; font-size:.9rem}
+th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-size:.8rem; font-weight:600; color:var(--muted); background:var(--head); white-space:nowrap}
+th.n{color:var(--north)} th.s{color:var(--south)}
+td.area{color:var(--muted); white-space:nowrap; font-size:.85rem}
+td.name{font-weight:600; min-width:150px}
+td.name small{display:block; font-weight:400; color:var(--muted); font-size:.8rem}
+td.price{font-size:.84rem; min-width:150px; line-height:1.55}
+td.price .k{color:var(--muted); display:inline-block; min-width:3.2em}
+td.price .na{color:var(--muted)}
+.tag{display:inline-block; font-size:.74rem; padding:1px 6px; border-radius:4px; margin:2px 4px 0 0; font-weight:600}
+.tag.over{background:var(--bad-bg); color:var(--bad)}
+.tag.small{background:var(--mid-bg); color:var(--mid)}
+.tag.todo{background:var(--head); color:var(--muted); border:1px dashed var(--line)}
+.nv{display:block; font-weight:400; font-size:.78rem; margin-top:3px}
+.nv a{color:var(--link); text-decoration:none; border-bottom:1px solid currentColor}
+.nv a:focus-visible{outline:2px solid var(--link); outline-offset:2px}
+td.t{white-space:nowrap; font-variant-numeric:tabular-nums}
+td.t .m{font-size:.82rem; color:var(--muted); margin-left:4px}
+.mk{display:inline-block; width:1.2em; text-align:center; font-weight:700}
+.mk.ok{color:var(--ok)} .mk.mid{color:var(--mid)} .mk.bad{color:var(--bad)}
+.v{display:inline-block; min-width:2.2em; text-align:center; padding:3px 9px; border-radius:6px; font-weight:700}
+.v.best{background:var(--best-bg); color:var(--best)} .v.ok{background:var(--ok-bg); color:var(--ok)}
+.v.mid{background:var(--mid-bg); color:var(--mid)} .v.bad{background:var(--bad-bg); color:var(--bad)}
+.stage{font-size:.8rem; padding:2px 7px; border-radius:5px; border:1px solid var(--line); white-space:nowrap}
+.stage.final{border-color:var(--ink)}
+.gj{display:inline-block; font-size:.78rem; font-weight:700; padding:2px 7px; border-radius:5px; white-space:nowrap}
+.gj small{display:block; font-weight:400; font-size:.7rem; opacity:.85}
+.gj.g1{background:var(--best-bg); color:var(--best)}
+.gj.g2{background:var(--ok-bg); color:var(--ok)}
+.gj.g3{background:var(--mid-bg); color:var(--mid)}
+.gj.g4{background:var(--bad-bg); color:var(--bad)}
+tr.hide{display:none}
+.empty{padding:14px; color:var(--muted); font-size:.88rem; display:none}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 18px 8px}
+.panel p{margin:0 0 12px; max-width:68ch}
+.panel table{min-width:0}
+.tips{counter-reset:tip; list-style:none; padding:0; margin:0}
+.tips li{counter-increment:tip; display:grid; grid-template-columns:2rem 1fr; gap:6px; padding:12px 0; border-bottom:1px solid var(--line)}
+.tips li:last-child{border-bottom:none}
+.tips li::before{content:counter(tip); font-weight:700; color:var(--north); font-size:1.05rem}
+.tips b{display:block; margin-bottom:2px}
+.tips span{color:var(--muted); font-size:.9rem}
+.overview{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:0 0 24px}
+.overview a{display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-left:4px solid var(--tc); border-radius:10px; padding:12px 14px}
+.overview a:focus-visible{outline:2px solid var(--tc); outline-offset:2px}
+.overview .num{display:inline-flex; align-items:center; justify-content:center; width:1.6em; height:1.6em; border-radius:50%; background:var(--tc); color:#fff; font-weight:700; font-size:.85rem; margin-right:6px}
+.overview b{font-size:1rem}
+.overview span.d{display:block; color:var(--muted); font-size:.85rem; margin-top:4px}
+.t1{--tc:#2F5FA8} .t2{--tc:#B7791F} .t3{--tc:#1F7A5C}
+section.tier{border:1px solid var(--line); border-top:5px solid var(--tc); border-radius:12px; padding:18px 16px 16px; margin-bottom:32px}
+section.tier h2{display:flex; align-items:center; gap:8px; font-size:1.25rem}
+section.tier h2 .num{display:inline-flex; align-items:center; justify-content:center; width:1.7em; height:1.7em; border-radius:50%; background:var(--tc); color:#fff; font-size:.9rem}
+section.tier .sub{margin-left:0}
+footer{font-size:.84rem; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; line-height:1.8}
+footer p{margin:0 0 6px; max-width:70ch}
+@media (max-width:520px){ header h1{font-size:1.4rem} .wrap{padding:22px 14px 40px} }
+</style>
+</head>
+<body><a href="./" style="position:fixed;top:12px;right:14px;z-index:99;font-size:.85rem;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #ccc;color:#333;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.1)">한국어</a>
+<div class="wrap">
+  <header>
+    <h1>Our home shortlist</h1>
+    <div class="route" aria-label="Commute anchors">
+      <span class="pin n"><span class="dot"></span>SeoulTech (서울과기대)</span>
+      <span class="track"></span>
+      <span class="pin s"><span class="dot"></span>Samsung Hwaseong Campus (삼성전자 화성캠퍼스)</span>
+    </div>
+    <p class="lede">Apartments sorted by price band, checked against both commutes: up to 1 hour by car to SeoulTech and up to 1.5 hours by shuttle to Samsung Hwaseong. Prices are from Oct–Nov 2026 government transaction records and Richgo (리치고) listings.</p>
+  </header>
+
+    <nav class="overview" aria-label="How this list is organized">
+    <a class="t1" href="#now"><span class="num">1</span><b>Can buy now</b><span class="d">Up to about ₩1B. Within today’s budget</span></a>
+    <a class="t2" href="#five-years"><span class="num">2</span><b>In about 5 years</b><span class="d">About ₩1.5B. Next move after the first home</span></a>
+    <a class="t3" href="#long-term"><span class="num">3</span><b>Long-term goals</b><span class="d">Step 1 ₩2B range, final ₩3B+. Where we ultimately want to live</span></a>
+  </nav>
+  <div class="filters" role="group" aria-label="Filter by overall rating">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="best" aria-pressed="false">◎ only</button>
+    <button type="button" data-f="okplus" aria-pressed="false">◎ ○</button>
+    <button type="button" data-f="nobad" aria-pressed="false">Hide ✕</button>
+  </div>
+  <div class="legend">
+    <b>Commute</b> <span class="mk ok">○</span>comfortable <span class="mk mid">△</span>slightly over at rush hour <span class="mk bad">✕</span>well over at rush hour<br>
+    <b>Overall</b> <span class="v best">◎</span> both fine &nbsp;<span class="v ok">○</span> one borderline &nbsp;<span class="v mid">△</span> both borderline &nbsp;<span class="v bad">✕</span> at least one well over<br>
+    <b>Flags</b> <span class="tag over">Over ₩1B</span> above the current budget &nbsp;<span class="tag small">500 units or fewer</span> below the complex-size tip
+  </div>
+
+  <main id="tiers"><section class="tier t1" id="now"><h2><span class="num">1</span>Can buy now</h2><p class="sub">Up to about ₩1B</p><div class="scroll"><table><thead><tr>
+    <th>Area</th><th>Complex</th><th>Tier</th><th>Price &amp; size</th><th class="n">SeoulTech</th><th class="s">Hwaseong</th><th>Overall</th><th>Agent</th></tr></thead><tbody><tr data-v="ok"><td class="area">Seongnam Jungwon (성남 중원)</td><td class="name">Sandeul Maeul (산들마을)<span class="nv"><a href="https://naver.me/xk9EqwD3" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>21 pyeong (25 also available)</div><div><span class="k">Units</span>1,171 units</div><div><span class="k">Listings</span>₩970M–1.1B</div><div><span class="k">Last sale</span>₩1.01B (Oct 20)</div><div class="na">25 pyeong ≈ ₩1.14B</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">90 min</span></td>
+      <td><span class="v ok">○</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">Geumho Realty (Yu Se-yeon)<br><a href="tel:0317085000">031-708-5000</a><br><a href="tel:01041261415">010-4126-1415</a></td></tr><tr data-v="ok"><td class="area">Seongnam Bundang (성남 분당)</td><td class="name">Ori Station area (오리역 일대)</td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><span class="tag todo">Needs apartment research</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">60~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">Seongnam Bundang (성남 분당)</td><td class="name">Jeongja Hansol Jugong 4 (정자 한솔마을주공4단지)<small>🆕 Newly added · Cheapest of the Jeongja–Migeum Jugong complexes</small><span class="nv"><a href="https://naver.me/58qX380i" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td class="price"><div><span class="k">Size</span>35㎡ exclusive</div><div><span class="k">Units</span>1,651 units</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span>₩1.0B (Jun 20)</div><div class="na">6-month average ≈ ₩960M · For reference: Complex 6 (37㎡) ≈ ₩1.01B · Complex 5 (41㎡) ≈ ₩1.14B · Migeum Mujigae Jugong 12 KB price ₩1.17B</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">45~70 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">45~90 min</span></td>
+      <td><span class="v mid">△</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">Oseong Realty (Seong Pil-nam)<br><a href="tel:0317162442">031-716-2442</a><br><a href="tel:01090198738">010-9019-8738</a></td></tr><tr data-v="mid"><td class="area">Seongnam Bundang (성남 분당)</td><td class="name">Mujigae Jugong 12 (무지개마을주공12단지)<small>🆕 Newly added · Gumi-dong (Migeum–Ori Station)</small><span class="nv"><a href="https://naver.me/5aj1N5CO" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td class="price"><div><span class="k">Size</span>20 pyeong (22–25 also available)</div><div><span class="k">Units</span>905 units · built 1995</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span>₩1.065B (Aug 15)</div><div class="na">Complex high ₩1.25B (Jun) · Jeonse ≈ ₩470M</div><span class="tag over">Over ₩1B</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">90 min</span></td>
+      <td><span class="v mid">△</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">Seongjin Realty (Choi Bok-tae)<br><a href="tel:0317124366">031-712-4366</a><br><a href="tel:01033761327">010-3376-1327</a></td></tr><tr data-v="mid"><td class="area">Seoul Gwanak (서울 관악)</td><td class="name">Gwanak Hyundai (관악현대)<small>🆕 Newly added · Bongcheon-dong</small><span class="nv"><a href="https://naver.me/Gi089sQu" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g3">Tier 3<small>Mid-priced Seoul</small></span></td><td class="price"><div><span class="k">Size</span>23 pyeong (28 &amp; 29 also available)</div><div><span class="k">Units</span>2,134 units</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span>₩1.02B (Sep 17)</div><div class="na">28 pyeong ₩1.13–1.18B (Aug)</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">75~90 min</span></td>
+      <td><span class="v mid">△</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">Time Realty (Kim Yong-ik)<br><a href="tel:0226784949">02-2678-4949</a><br><a href="tel:01036953548">010-3695-3548</a></td></tr><tr data-v="ok"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Sinjeong Maeul 6 Woosung (신정마을 6단지 우성)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%20%EC%9A%B0%EC%84%B16%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>32 pyeong</div><div><span class="k">Units</span>443 units</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span>₩1.38B (Oct 30)</div><div class="na">Last 3 months ₩1.15–1.38B</div><span class="tag over">Over ₩1B</span><span class="tag small">500 units or fewer</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">50~60 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Sinjeong Maeul 6 Jinheung (신정마을 6단지 진흥)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%EC%A7%84%ED%9D%A56%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>32 pyeong</div><div><span class="k">Units</span>414 units</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span>₩1.18B (Oct 16)</div><div class="na">Last 3 months ₩1.1–1.18B</div><span class="tag over">Over ₩1B</span><span class="tag small">500 units or fewer</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">50~60 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Jinsan Maeul Sungwon Sangtevill (진산마을 성원상떼빌)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%83%81%ED%98%84%EB%8F%99%20%EC%A7%84%EC%82%B0%EB%A7%88%EC%9D%84%20%EC%84%B1%EC%9B%90%EC%83%81%EB%96%BC%EB%B9%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>24 · 32 pyeong</div><div><span class="k">Units</span>Checking</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span>24py ₩930M (Oct 28)<br>32py ₩950M (Oct 7)</div><div class="na">Last 3 months ₩750–970M</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">50~60 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Sinjeong 1 Jugong (신정1단지주공)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%201%EB%8B%A8%EC%A7%80%20%EC%A3%BC%EA%B3%B5%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>25 pyeong</div><div><span class="k">Units</span>1,044 units</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span><span class="na">—</span></div><div class="na">Sept. estimate ≈ ₩1.23B</div><span class="tag over">Over ₩1B</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">60~90 min</span></td>
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Sinjeong 9 Jugong (신정9단지주공)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%209%EB%8B%A8%EC%A7%80%20%EC%A3%BC%EA%B3%B5%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>21 pyeong</div><div><span class="k">Units</span>812 units</div><div><span class="k">Listings</span>from ₩1.13B</div><div><span class="k">Last sale</span>₩1.1B (Sep 19)</div><span class="tag over">Over ₩1B</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">60~90 min</span></td>
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Dongsung 1 (동성1차)<small>🆕 Newly added · Pungdeokcheon-dong</small><span class="nv"><a href="https://naver.me/5zUhDlXr" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>23 pyeong (32 &amp; 51 also available)</div><div><span class="k">Units</span>684 units (288 of 23 pyeong)</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span>₩939.5M (Jul 24)</div><div class="na">Apr–Jul ₩815–940M · Top jeonse ₩530M (Oct)</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td><span class="v ok">○</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">Bojeong Station The Sharp Realty (Jeong Jun-seok)<br><a href="tel:0318916300">031-891-6300</a><br><a href="tel:01042420358">010-4242-0358</a></td></tr><tr data-v="ok"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Choip Maeul (초입마을)</td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><span class="tag todo">Needs apartment research</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Sanghyeon Pungsan (상현동 풍산)<small>📞031-276-9700 (honest agent, few listings)</small><span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%83%81%ED%98%84%EB%8F%99%20%ED%92%8D%EC%82%B0%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">55~85 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">60~75 min</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">Yongin Suji (용인 수지)</td><td class="name">Sanghyeon Byucksan Blooming (상현동 벽산블루밍)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%83%81%ED%98%84%EB%8F%99%20%EB%B2%BD%EC%82%B0%EB%B8%94%EB%A3%A8%EB%B0%8D%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><div><span class="k">Size</span>33 pyeong</div><div><span class="k">Units</span>631 units</div><div><span class="k">Listings</span>from ₩1B</div><div><span class="k">Last sale</span>₩1B (Sep 4)</div></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">55~85 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">60~75 min</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr></tbody></table><div class="empty">No complexes match this filter.</div></div></section><section class="tier t2" id="five-years"><h2><span class="num">2</span>In about 5 years</h2><p class="sub">About ₩1.5B · overall rating uses SeoulTech only</p><div class="scroll"><table><thead><tr>
+    <th>Area</th><th>Complex</th><th>Tier</th><th>Price &amp; size</th><th class="n">SeoulTech</th><th>Overall</th><th>Agent</th></tr></thead><tbody><tr data-v="best"><td class="area">Seongnam Bundang (성남 분당)</td><td class="name">Yatap Byucksan 6 (야탑벽산6단지)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%B1%EB%82%A8%20%EC%95%BC%ED%83%91%EB%8F%99%20%EB%B2%BD%EC%82%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seongnam Sujeong (성남 수정)</td><td class="name">Sinheung Station Haneulchae (신흥역하늘채)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%B1%EB%82%A8%20%EC%8B%A0%ED%9D%A5%EC%97%AD%20%ED%95%98%EB%8A%98%EC%B1%84%20%EB%9E%9C%EB%8D%94%EC%8A%A4%EC%9B%90%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55 min</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Hanam (하남)</td><td class="name">Misa Gangbyeon Golden Centro (미사강변골든센트로)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EA%B3%A8%EB%93%A0%EC%84%BC%ED%8A%B8%EB%A1%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g4">Tier 4<small>Core Gyeonggi</small></span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~40 min</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Seongbuk (서울 성북)</td><td class="name">Gireum Raemian 1 (길음래미안1단지)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B8%B8%EC%9D%8C%EB%89%B4%ED%83%80%EC%9A%B4%201%EB%8B%A8%EC%A7%80%20%EB%9E%98%EB%AF%B8%EC%95%88%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g3">Tier 3<small>Mid-priced Seoul</small></span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">20~35 min</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Jongno (서울 종로)</td><td class="name">Dongnimmun Kukdong (독립문극동)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8F%85%EB%A6%BD%EB%AC%B8%EA%B7%B9%EB%8F%99%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g3">Tier 3<small>Mid-priced Seoul</small></span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">30~50 min</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">Seoul Guro (서울 구로)</td><td class="name">Sindorim Lotte (신도림롯데)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%8B%A0%EB%8F%84%EB%A6%BC%EB%A1%AF%EB%8D%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g3">Tier 3<small>Mid-priced Seoul</small></span></td><td class="price"><div><span class="k">Size</span>24 · 32 pyeong</div><div><span class="k">Units</span>718 units</div><div><span class="k">Listings</span><span class="na">Checking</span></div><div><span class="k">Last sale</span><span class="na">—</span></div><div class="na">Sept. estimate 24py ₩1.08B · 32py ₩1.24B</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">Seoul Yangcheon (서울 양천)</td><td class="name">Sinjeong New Town Lotte Castle (신정뉴타운롯데캐슬)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%8B%A0%EC%A0%95%EB%89%B4%ED%83%80%EC%9A%B4%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80 min</span></td>
+      
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr></tbody></table><div class="empty">No complexes match this filter.</div></div></section><section class="tier t3" id="long-term"><h2><span class="num">3</span>Long-term goals</h2><p class="sub">Step 1 ₩2B range · Final ₩3B+ · prices checked for Songpa and Dogok Woosung so far</p><div class="scroll"><table><thead><tr>
+    <th>Area</th><th>Complex</th><th>Tier</th><th>Step</th><th>Price &amp; size</th><th class="n">SeoulTech</th><th class="s">Hwaseong</th><th>Overall</th><th>Agent</th></tr></thead><tbody><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Suseo Samik (수서삼익)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%88%98%EC%84%9C%EC%82%BC%EC%9D%B5%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Gangnam Desian Foret (강남데시앙포레)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%EB%8D%B0%EC%8B%9C%EC%95%99%ED%8F%AC%EB%A0%88%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Segok Prugio · Segok e-Pyeonhan Sesang (세곡푸르지오·세곡이편한세상)<span class="nv">Naver Real Estate: <a href="https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%A1%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">세곡푸르지오</a> · <a href="https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%A1%20%EC%9D%B4%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">세곡 이편한세상</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">30~50 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Dogok Woosung (도곡우성)<small>Priority</small><span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%20%EB%8F%84%EA%B3%A1%EB%8F%99%20%EC%9A%B0%EC%84%B1%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><div><span class="k">Size</span>30 pyeong</div><div><span class="k">Units</span>390 units</div><div><span class="k">Listings</span>from ₩2.8B</div><div><span class="k">Last sale</span>₩2.5B (Jul 4)</div><div class="na">Oct. estimate ≈ ₩2.74B</div><span class="tag small">500 units or fewer</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Yeoksam Lucky (역삼럭키)<small>Redevelopment</small><span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%97%AD%EC%82%BC%EB%9F%AD%ED%82%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Songpa (서울 송파)</td><td class="name">Helio City (25 pyeong) (헬리오시티 25평)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%86%A1%ED%8C%8C%20%ED%97%AC%EB%A6%AC%EC%98%A4%EC%8B%9C%ED%8B%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><div><span class="k">Size</span>33 pyeong basis</div><div><span class="k">Units</span>9,510 units</div><div><span class="k">Listings</span>from ₩2.72B</div><div><span class="k">Last sale</span>₩2.9B (Aug 15)</div><div class="na">25-pyeong price still being checked</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">30~50 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Dogok Rexle (도곡렉슬)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8F%84%EA%B3%A1%EB%A0%89%EC%8A%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Dogok Ssangyong Yega (도곡쌍용예가)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8F%84%EA%B3%A1%EC%8C%8D%EC%9A%A9%EC%98%88%EA%B0%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Seolleung–Hanti Station area (선릉~한티역 일대)<span class="nv"><span class="tag todo">Needs apartment research</span></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="tag todo">Needs apartment research</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Gangnam (서울 강남)</td><td class="name">Gaepo Xi Presidence (개포자이프레지던스)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B0%9C%ED%8F%AC%EC%9E%90%EC%9D%B4%ED%94%84%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Songpa (서울 송파)</td><td class="name">Jamsil Woosung 1–3 (잠실 우성1~3차)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9E%A0%EC%8B%A4%EC%9A%B0%EC%84%B11%2C2%2C3%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><div><span class="k">Size</span>31 pyeong</div><div><span class="k">Units</span>1,842 units</div><div><span class="k">Listings</span>from ₩3.29B</div><div><span class="k">Last sale</span>₩3.44B (Jun 16)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Songpa (서울 송파)</td><td class="name">Els · Ricenz · Trigium (엘스·리센츠·트리지움)<span class="nv">Naver Real Estate: <a href="https://search.naver.com/search.naver?query=%EC%9E%A0%EC%8B%A4%EC%97%98%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">잠실엘스</a> · <a href="https://search.naver.com/search.naver?query=%EB%A6%AC%EC%84%BC%EC%B8%A0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">리센츠</a> · <a href="https://search.naver.com/search.naver?query=%ED%8A%B8%EB%A6%AC%EC%A7%80%EC%9B%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">트리지움</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><div><span class="k">Size</span>33 pyeong</div><div><span class="k">Units</span>5,678 · 5,563 · 3,696 units</div><div><span class="k">Listings</span>Els from ₩3B<br>Ricenz from ₩3.2B<br>Trigium from ₩3B</div><div><span class="k">Last sale</span>Els ₩3.33B (Sep 12)<br>Ricenz ₩3.36B (Sep 29)<br>Trigium ₩3.1B (Sep 23)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Songpa (서울 송파)</td><td class="name">Lake Palace (레이크팰리스)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%A0%88%EC%9D%B4%ED%81%AC%ED%8C%B0%EB%A6%AC%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><div><span class="k">Size</span>34 pyeong</div><div><span class="k">Units</span>2,678 units</div><div><span class="k">Listings</span>from ₩2.9B</div><div><span class="k">Last sale</span>₩3B (Jun 23)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Songpa (서울 송파)</td><td class="name">Jangmi (장미)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9E%A0%EC%8B%A4%20%EC%9E%A5%EB%AF%B8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><div><span class="k">Size</span>32 pyeong (Phase 1)</div><div><span class="k">Units</span>2,100 units (Phase 1)</div><div><span class="k">Listings</span>from ₩3.2B</div><div><span class="k">Last sale</span>₩3.48B (Aug 29)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Songpa (서울 송파)</td><td class="name">Park Rio (파크리오)<span class="nv"><a href="https://search.naver.com/search.naver?query=%ED%8C%8C%ED%81%AC%EB%A6%AC%EC%98%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><div><span class="k">Size</span>32 pyeong</div><div><span class="k">Units</span>6,864 units</div><div><span class="k">Listings</span>from ₩2.78B</div><div><span class="k">Last sale</span>₩3.15B (Sep 12)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Seocho Prugio Summit (서초푸르지오써밋)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%B4%88%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%EC%8D%A8%EB%B0%8B%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Raemian Leaders One (래미안리더스원)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%9E%98%EB%AF%B8%EC%95%88%EB%A6%AC%EB%8D%94%EC%8A%A4%EC%9B%90%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Seocho Grand Xi (서초그랑자이)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%B4%88%EA%B7%B8%EB%9E%91%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Banpo Xi (반포자이)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%98%ED%8F%AC%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Banpo Summit (반포써밋)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%98%ED%8F%AC%EC%8D%A8%EB%B0%8B%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Imkwang 3 (임광3차)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B0%B0%20%EC%9E%84%EA%B4%913%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Bangbae Grand Xi (방배그랑자이)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B0%B0%EA%B7%B8%EB%9E%91%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">Lotte Castle Arte (롯데캐슬아르떼)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B0%B0%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%EC%95%84%EB%A5%B4%EB%96%BC%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seocho (서울 서초)</td><td class="name">The H Bangbae (디에이치방배)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%94%94%EC%97%90%EC%9D%B4%EC%B9%98%EB%B0%A9%EB%B0%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g1">Tier 1<small>Gangnam 3</small></span></td><td><span class="stage final">Final</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65 min</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Gwangjin (서울 광진)</td><td class="name">Gwangjang Kukdong 2 (광장극동2차)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B4%91%EC%9E%A5%EA%B7%B9%EB%8F%992%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">15~30 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seongdong (서울 성동)</td><td class="name">Seoul Forest IPark Riverforet 1 (서울숲아이파크리버포레1차)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%88%B2%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%A6%AC%EB%B2%84%ED%8F%AC%EB%A0%881%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">20~35 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seongdong (서울 성동)</td><td class="name">Seoul Forest Riverview Xi (서울숲리버뷰자이)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%88%B2%EB%A6%AC%EB%B2%84%EB%B7%B0%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">20~35 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seongdong (서울 성동)</td><td class="name">e-Pyeonhan Sesang Oksu Park Hills (e편한세상옥수파크힐스)<span class="nv"><a href="https://search.naver.com/search.naver?query=e%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%EC%98%A5%EC%88%98%ED%8C%8C%ED%81%AC%ED%9E%90%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~40 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Seongdong (서울 성동)</td><td class="name">Oksu Raemian (옥수안래미안)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%98%A5%EC%88%98%20%EB%9E%98%EB%AF%B8%EC%95%88%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~40 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Dongjak (서울 동작)</td><td class="name">Acro River Heim (아크로리버하임)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%95%84%ED%81%AC%EB%A1%9C%EB%A6%AC%EB%B2%84%ED%95%98%EC%9E%84%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">Seoul Dongjak (서울 동작)</td><td class="name">Heukseok Hangang Central (흑석한강센트럴)<span class="nv"><a href="https://search.naver.com/search.naver?query=%ED%9D%91%EC%84%9D%ED%95%9C%EA%B0%95%EC%84%BC%ED%8A%B8%EB%9F%B4%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75 min</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">Seoul Yeongdeungpo (서울 영등포)</td><td class="name">Dangsan Yuwon 2 (당산유원2차)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8B%B9%EC%82%B0%EC%9C%A0%EC%9B%902%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">45~65 min</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">55~80 min</span></td>
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">Seoul Mapo (서울 마포)</td><td class="name">Mapo Raemian Prugio (마포래미안푸르지오)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%A7%88%ED%8F%AC%EB%9E%98%EB%AF%B8%EC%95%88%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">60~85 min</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">Seoul Mapo (서울 마포)</td><td class="name">Mapo Grand Xi (마포그랑자이)<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%A7%88%ED%8F%AC%EA%B7%B8%EB%9E%91%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">Naver Real Estate</a></span></td><td><span class="gj g2">Tier 2<small>Popular Seoul · Bundang</small></span></td><td><span class="stage">Step 1</span></td><td class="price"><span class="na">Checking</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60 min</span></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">60~85 min</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr></tbody></table><div class="empty">No complexes match this filter.</div></div></section></main>
+
+  <section>
+    <h2>Taxes</h2>
+    <p class="sub">Estimates for a single home you live in, 85㎡ net or smaller</p>
+    <div class="panel">
+      <p><b>When buying (one time)</b></p>
+      <div class="scroll" style="border:none">
+      <table>
+        <thead><tr><th>Item</th><th>₩900M home</th><th>₩1B home</th></tr></thead>
+        <tbody>
+          <tr><td>Acquisition tax + local education tax (3.3%)</td><td>≈ ₩29.7M</td><td>≈ ₩33M</td></tr>
+          <tr><td>Brokerage fee (legal cap)</td><td>≈ ₩3.6–4.5M</td><td>≈ ₩5M</td></tr>
+          <tr><td>Legal scrivener, registration, bonds</td><td>≈ ₩0.5–1M</td><td>≈ ₩0.5–1M</td></tr>
+          <tr><td><b>Total</b></td><td><b>≈ ₩34–35M</b></td><td><b>≈ ₩38.5–39M</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:14px">The acquisition tax rate is 1% up to ₩600M, rises proportionally from 1% to 3% between ₩600M and ₩900M, and is 3% above ₩900M. At ₩800M it drops to about ₩20.5M. First-time buyers get up to ₩2M off for homes of ₩1.2B or less.</p>
+      <p><b>While owning (yearly)</b></p>
+      <p>Property tax is around ₩1M a year for a ₩900M–1B home. For example, a 21-pyeong unit at Sandeul Maeul (산들마을) comes to about ₩520K in 2026 holding tax as a single owner-occupied home. The comprehensive real estate tax doesn’t apply to a single home with an official price of ₩1.2B or less, so it’s effectively zero at this level.</p>
+      <p>Set aside about 3.5–4% of the price for purchase costs. A tax reform bill is under review in the National Assembly, so double-check with the Wetax (위택스) calculator or a tax accountant right before signing.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tips</h2>
+    <div class="panel">
+      <ol class="tips">
+        <li><div><b>Focus on the complexes listed here</b><span>The list is already filtered for both commutes and price, so compare any new find against the same criteria.</span></div></li>
+        <li><div><b>Save rather than pay down the loan early</b><span>Put the savings toward moving up to a pricier home later.</span></div></li>
+        <li><div><b>When moving, buy at least 1.5× your current home’s price</b><span>Taxes, fees and moving costs make one big step up more efficient than several small ones.</span></div></li>
+        <li><div><b>Prefer complexes with more than 500 units</b><span>Avoid 100–200 unit complexes: fewer sales make them slower to sell, and maintenance costs run higher.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>Commute times are driving estimates (off-peak to weekday rush hour); some Hwaseong times are shuttle times we checked directly.</p>
+    <p>Prices come from government transaction filings and Richgo (리치고) / DAPT (디아파트) data and may differ from current asking prices. Empty cells haven’t been checked yet. Naver (네이버) links open a Naver search for the complex.</p>
+  </footer>
+</div>
+
+<script>
+const T = [
+  { title:"Can buy now", sub:"Up to about ₩1B", stage:false, price:true, rows:[
+    ["Seongnam Jungwon (성남 중원)","Sandeul Maeul (산들마을)","","40~65","ok","90","mid","ok",
+      {py:"21 pyeong (25 also available)",hh:"1,171 units",ask:"₩970M–1.1B",deal:"₩1.01B (Oct 20)",memo:"25 pyeong ≈ ₩1.14B"},{q:["성남 여수동 산들마을"],url:"https://naver.me/xk9EqwD3",agent:{name:"Geumho Realty (Yu Se-yeon)",tel:["031-708-5000","010-4126-1415"]}}],
+    ["Seongnam Bundang (성남 분당)","Ori Station area (오리역 일대)","","50~75","mid","60~75","ok","ok",null,{region:true}],
+    ["Seongnam Bundang (성남 분당)","Jeongja Hansol Jugong 4 (정자 한솔마을주공4단지)","🆕 Newly added · Cheapest of the Jeongja–Migeum Jugong complexes","45~70","mid","45~90","mid","mid",
+      {py:"35㎡ exclusive",hh:"1,651 units",ask:"",deal:"₩1.0B (Jun 20)",memo:"6-month average ≈ ₩960M · For reference: Complex 6 (37㎡) ≈ ₩1.01B · Complex 5 (41㎡) ≈ ₩1.14B · Migeum Mujigae Jugong 12 KB price ₩1.17B"},{q:["정자동 한솔마을주공4단지"],url:"https://naver.me/58qX380i",agent:{name:"Oseong Realty (Seong Pil-nam)",tel:["031-716-2442","010-9019-8738"]}}],
+    ["Seongnam Bundang (성남 분당)","Mujigae Jugong 12 (무지개마을주공12단지)","🆕 Newly added · Gumi-dong (Migeum–Ori Station)","50~75","mid","90","mid","mid",
+      {py:"20 pyeong (22–25 also available)",hh:"905 units · built 1995",ask:"",deal:"₩1.065B (Aug 15)",memo:"Complex high ₩1.25B (Jun) · Jeonse ≈ ₩470M",over:true},{url:"https://naver.me/5aj1N5CO",agent:{name:"Seongjin Realty (Choi Bok-tae)",tel:["031-712-4366","010-3376-1327"]}}],
+    ["Seoul Gwanak (서울 관악)","Gwanak Hyundai (관악현대)","🆕 Newly added · Bongcheon-dong","50~75","mid","75~90","mid","mid",
+      {py:"23 pyeong (28 & 29 also available)",hh:"2,134 units",ask:"",deal:"₩1.02B (Sep 17)",memo:"28 pyeong ₩1.13–1.18B (Aug)"},{q:["봉천동 관악현대"],url:"https://naver.me/Gi089sQu",agent:{name:"Time Realty (Kim Yong-ik)",tel:["02-2678-4949","010-3695-3548"]}}],
+    ["Hanam (하남)","Gamil Centreville (감일센트레빌)","🆕 Newly added · Gami-dong (next to Macheon, Songpa)","35~55","ok","50~75","ok","best",
+      {py:"21 pyeong (25, 31 & 35 also available)",hh:"589 units · 2020",ask:'<a href="https://naver.me/539rxRy7" target="_blank" rel="noopener">₩1.08B (Bldg 1402, mid floor)</a>',raw:true,deal:"₩1.08B (Nov 7)",memo:"21 pyeong: all 3 sales Sep–Nov at ₩1.08B · 25 pyeong listings ₩1.2–1.3B · 35 pyeong sold ₩1.41B (Sep) · Wirye Line Macheon Stn 14 min walk (opening 2026)",over:true},{url:"https://naver.me/G6RzISbD",agent:{name:"Asia Realty (Kang Hyo-sun)",tel:["02-477-2777","010-4440-3857"]}}],
+    ["Yongin Suji (용인 수지)","Sinjeong Maeul 6 Woosung (신정마을 6단지 우성)","","50~80","mid","50~60","ok","ok",
+      {py:"32 pyeong",hh:"443 units",ask:"",deal:"₩1.38B (Oct 30)",memo:"Last 3 months ₩1.15–1.38B",over:true,small:true},{q:["용인 수지 신정마을 우성6단지 아파트"],web:true}],
+    ["Yongin Suji (용인 수지)","Sinjeong Maeul 6 Jinheung (신정마을 6단지 진흥)","","50~80","mid","50~60","ok","ok",
+      {py:"32 pyeong",hh:"414 units",ask:"",deal:"₩1.18B (Oct 16)",memo:"Last 3 months ₩1.1–1.18B",over:true,small:true},{q:["수지 신정마을진흥6단지"]}],
+    ["Yongin Suji (용인 수지)","Jinsan Maeul Sungwon Sangtevill (진산마을 성원상떼빌)","","50~80","mid","50~60","ok","ok",
+      {py:"24 · 32 pyeong",hh:"",ask:"",deal:"24py ₩930M (Oct 28)<br>32py ₩950M (Oct 7)",memo:"Last 3 months ₩750–970M"},{q:["용인 상현동 진산마을 성원상떼빌 아파트"],web:true}],
+    ["Yongin Suji (용인 수지)","Sinjeong 1 Jugong (신정1단지주공)","","50~80","mid","60~90","mid","mid",
+      {py:"25 pyeong",hh:"1,044 units",ask:"",deal:"",memo:"Sept. estimate ≈ ₩1.23B",over:true},{q:["용인 수지 신정마을 1단지 주공 아파트"],web:true}],
+    ["Yongin Suji (용인 수지)","Sinjeong 9 Jugong (신정9단지주공)","","50~80","mid","60~90","mid","mid",
+      {py:"21 pyeong",hh:"812 units",ask:"from ₩1.13B",deal:"₩1.1B (Sep 19)",memo:"",over:true},{q:["용인 수지 신정마을 9단지 주공 아파트"],web:true}],
+    ["Yongin Suji (용인 수지)","Dongsung 1 (동성1차)","🆕 Newly added · Pungdeokcheon-dong","50~80","mid","40~60","ok","ok",
+      {py:"23 pyeong (32 & 51 also available)",hh:"684 units (288 of 23 pyeong)",ask:"",deal:"₩939.5M (Jul 24)",memo:"Apr–Jul ₩815–940M · Top jeonse ₩530M (Oct)"},{q:["수지 풍덕천동 동성1차"],url:"https://naver.me/5zUhDlXr",agent:{name:"Bojeong Station The Sharp Realty (Jeong Jun-seok)",tel:["031-891-6300","010-4242-0358"]}}],
+    ["Yongin Suji (용인 수지)","Choip Maeul (초입마을)","","50~80","mid","25~45","ok","ok",null,{region:true}],
+    ["Yongin Suji (용인 수지)","Sanghyeon Pungsan (상현동 풍산)","📞031-276-9700 (honest agent, few listings)","55~85","bad","60~75","ok","bad",null,{q:["상현동 풍산아파트"]}],
+    ["Yongin Suji (용인 수지)","Sanghyeon Byucksan Blooming (상현동 벽산블루밍)","","55~85","bad","60~75","ok","bad",
+      {py:"33 pyeong",hh:"631 units",ask:"from ₩1B",deal:"₩1B (Sep 4)",memo:""},{q:["상현동 벽산블루밍"]}]
+  ]},
+  { title:"In about 5 years", sub:"About ₩1.5B · overall rating uses SeoulTech only", stage:false, noSouth:true, price:true, rows:[
+    ["Seongnam Bundang (성남 분당)","Yatap Byucksan 6 (야탑벽산6단지)","","40~60","ok","","","best",null,{q:["성남 야탑동 벽산"]}],
+    ["Seongnam Sujeong (성남 수정)","Sinheung Station Haneulchae (신흥역하늘채)","","35~55","ok","","","best",null,{q:["성남 신흥역 하늘채 랜더스원"]}],
+    ["Hanam (하남)","Misa Gangbyeon Golden Centro (미사강변골든센트로)","","25~40","ok","","","best",null,{q:["미사강변골든센트로"]}],
+    ["Seoul Seongbuk (서울 성북)","Gireum Raemian 1 (길음래미안1단지)","","20~35","ok","","","best",null,{q:["길음뉴타운 1단지 래미안"]}],
+    ["Seoul Jongno (서울 종로)","Dongnimmun Kukdong (독립문극동)","","30~50","ok","","","best",null,{q:["독립문극동"]}],
+    ["Seoul Guro (서울 구로)","Sindorim Lotte (신도림롯데)","","50~80","mid","","","mid",
+      {py:"24 · 32 pyeong",hh:"718 units",ask:"",deal:"",memo:"Sept. estimate 24py ₩1.08B · 32py ₩1.24B"},{q:["신도림롯데"]}],
+    ["Seoul Yangcheon (서울 양천)","Sinjeong New Town Lotte Castle (신정뉴타운롯데캐슬)","","50~80","mid","","","mid",null,{q:["신정뉴타운롯데캐슬"]}]
+  ]},
+  { title:"Long-term goals", sub:"Step 1 ₩2B range · Final ₩3B+ · prices checked for Songpa and Dogok Woosung so far", stage:true, price:true, rows:[
+    ["Seoul Gangnam (서울 강남)","Suseo Samik (수서삼익)","Step 1","35~55","ok","35~55","ok","best",null,{q:["수서삼익"]}],
+    ["Seoul Gangnam (서울 강남)","Gangnam Desian Foret (강남데시앙포레)","Step 1","35~55","ok","35~55","ok","best",null,{q:["강남데시앙포레"]}],
+    ["Seoul Gangnam (서울 강남)","Segok Prugio · Segok e-Pyeonhan Sesang (세곡푸르지오·세곡이편한세상)","Step 1","35~55","ok","30~50","ok","best",null,{q:["세곡푸르지오","세곡 이편한세상"]}],
+    ["Seoul Gangnam (서울 강남)","Dogok Woosung (도곡우성)","Step 1|Priority","35~60","ok","40~65","ok","best",{py:"30 pyeong",hh:"390 units",ask:"from ₩2.8B",deal:"₩2.5B (Jul 4)",memo:"Oct. estimate ≈ ₩2.74B",small:true},{q:["강남 도곡동 우성"]}],
+    ["Seoul Gangnam (서울 강남)","Yeoksam Lucky (역삼럭키)","Step 1|Redevelopment","35~60","ok","40~65","ok","best",null,{q:["역삼럭키"]}],
+    ["Seoul Songpa (서울 송파)","Helio City (25 pyeong) (헬리오시티 25평)","Step 1","30~50","ok","40~65","ok","best",{py:"33 pyeong basis",hh:"9,510 units",ask:"from ₩2.72B",deal:"₩2.9B (Aug 15)",memo:"25-pyeong price still being checked"},{q:["송파 헬리오시티"]}],
+    ["Seoul Gangnam (서울 강남)","Dogok Rexle (도곡렉슬)","Final","35~60","ok","40~65","ok","best",null,{q:["도곡렉슬"]}],
+    ["Seoul Gangnam (서울 강남)","Dogok Ssangyong Yega (도곡쌍용예가)","Final","35~60","ok","40~65","ok","best",null,{q:["도곡쌍용예가"]}],
+    ["Seoul Gangnam (서울 강남)","Seolleung–Hanti Station area (선릉~한티역 일대)","Final","35~60","ok","40~65","ok","best",null,{region:true}],
+    ["Seoul Gangnam (서울 강남)","Gaepo Xi Presidence (개포자이프레지던스)","Final","35~60","ok","40~60","ok","best",null,{q:["개포자이프레지던스"]}],
+    ["Seoul Songpa (서울 송파)","Jamsil Woosung 1–3 (잠실 우성1~3차)","Final","25~45","ok","45~70","ok","best",{py:"31 pyeong",hh:"1,842 units",ask:"from ₩3.29B",deal:"₩3.44B (Jun 16)",memo:""},{q:["잠실우성1,2,3차"]}],
+    ["Seoul Songpa (서울 송파)","Els · Ricenz · Trigium (엘스·리센츠·트리지움)","Final","25~45","ok","45~70","ok","best",{py:"33 pyeong",hh:"5,678 · 5,563 · 3,696 units",ask:"Els from ₩3B<br>Ricenz from ₩3.2B<br>Trigium from ₩3B",deal:"Els ₩3.33B (Sep 12)<br>Ricenz ₩3.36B (Sep 29)<br>Trigium ₩3.1B (Sep 23)",memo:"",raw:true},{q:["잠실엘스","리센츠","트리지움"]}],
+    ["Seoul Songpa (서울 송파)","Lake Palace (레이크팰리스)","Final","25~45","ok","45~70","ok","best",{py:"34 pyeong",hh:"2,678 units",ask:"from ₩2.9B",deal:"₩3B (Jun 23)",memo:""},{q:["레이크팰리스"]}],
+    ["Seoul Songpa (서울 송파)","Jangmi (장미)","Final","25~45","ok","45~70","ok","best",{py:"32 pyeong (Phase 1)",hh:"2,100 units (Phase 1)",ask:"from ₩3.2B",deal:"₩3.48B (Aug 29)",memo:""},{q:["잠실 장미"]}],
+    ["Seoul Songpa (서울 송파)","Park Rio (파크리오)","Final","25~45","ok","45~70","ok","best",{py:"32 pyeong",hh:"6,864 units",ask:"from ₩2.78B",deal:"₩3.15B (Sep 12)",memo:""},{q:["파크리오"]}],
+    ["Seoul Seocho (서울 서초)","Seocho Prugio Summit (서초푸르지오써밋)","Final","40~60","ok","40~65","ok","best",null,{q:["서초푸르지오써밋"]}],
+    ["Seoul Seocho (서울 서초)","Raemian Leaders One (래미안리더스원)","Final","40~60","ok","40~65","ok","best",null,{q:["래미안리더스원"]}],
+    ["Seoul Seocho (서울 서초)","Seocho Grand Xi (서초그랑자이)","Final","40~60","ok","40~65","ok","best",null,{q:["서초그랑자이"]}],
+    ["Seoul Seocho (서울 서초)","Banpo Xi (반포자이)","Final","40~60","ok","45~70","ok","best",null,{q:["반포자이"]}],
+    ["Seoul Seocho (서울 서초)","Banpo Summit (반포써밋)","Final","40~60","ok","45~70","ok","best",null,{q:["반포써밋"]}],
+    ["Seoul Seocho (서울 서초)","Imkwang 3 (임광3차)","Step 1","40~65","mid","45~70","ok","ok",null,{q:["방배 임광3차"]}],
+    ["Seoul Seocho (서울 서초)","Bangbae Grand Xi (방배그랑자이)","Final","40~65","mid","45~70","ok","ok",null,{q:["방배그랑자이"]}],
+    ["Seoul Seocho (서울 서초)","Lotte Castle Arte (롯데캐슬아르떼)","Final","40~65","mid","45~70","ok","ok",null,{q:["방배 롯데캐슬아르떼"]}],
+    ["Seoul Seocho (서울 서초)","The H Bangbae (디에이치방배)","Final","40~65","mid","45~70","ok","ok",null,{q:["디에이치방배"]}],
+    ["Seoul Gwangjin (서울 광진)","Gwangjang Kukdong 2 (광장극동2차)","Step 1","15~30","ok","50~75","mid","ok",null,{q:["광장극동2차"]}],
+    ["Seoul Seongdong (서울 성동)","Seoul Forest IPark Riverforet 1 (서울숲아이파크리버포레1차)","Step 1","20~35","ok","50~75","mid","ok",null,{q:["서울숲아이파크리버포레1차"]}],
+    ["Seoul Seongdong (서울 성동)","Seoul Forest Riverview Xi (서울숲리버뷰자이)","Step 1","20~35","ok","50~75","mid","ok",null,{q:["서울숲리버뷰자이"]}],
+    ["Seoul Seongdong (서울 성동)","e-Pyeonhan Sesang Oksu Park Hills (e편한세상옥수파크힐스)","Step 1","25~40","ok","50~75","mid","ok",null,{q:["e편한세상옥수파크힐스"]}],
+    ["Seoul Seongdong (서울 성동)","Oksu Raemian (옥수안래미안)","Step 1","25~40","ok","50~75","mid","ok",null,{q:["옥수 래미안"]}],
+    ["Seoul Dongjak (서울 동작)","Acro River Heim (아크로리버하임)","Step 1","40~60","ok","50~75","mid","ok",null,{q:["아크로리버하임"]}],
+    ["Seoul Dongjak (서울 동작)","Heukseok Hangang Central (흑석한강센트럴)","Step 1","40~60","ok","50~75","mid","ok",null,{q:["흑석한강센트럴자이"]}],
+    ["Seoul Yeongdeungpo (서울 영등포)","Dangsan Yuwon 2 (당산유원2차)","Step 1","45~65","mid","55~80","mid","mid",null,{q:["당산유원2차"]}],
+    ["Seoul Mapo (서울 마포)","Mapo Raemian Prugio (마포래미안푸르지오)","Step 1","40~60","ok","60~85","bad","bad",null,{q:["마포래미안푸르지오"]}],
+    ["Seoul Mapo (서울 마포)","Mapo Grand Xi (마포그랑자이)","Step 1","40~60","ok","60~85","bad","bad",null,{q:["마포그랑자이"]}]
+  ]}
+];
+const L={todo:"Needs apartment research",checking:"Checking",naver:"Naver Real Estate",
+  k:{py:"Size",hh:"Units",ask:"Listings",deal:"Last sale"},over:"Over ₩1B",small:"500 units or fewer",
+  stFinal:"Final",empty:"No complexes match this filter.",
+  th:{area:"Area",name:"Complex",gj:"Tier",stage:"Step",price:"Price & size",n:"SeoulTech",s:"Hwaseong",v:"Overall",ag:"Agent"},min:" min"};
+const MK={ok:"○",mid:"△",bad:"✕"};
+// Tier: order in which price rises usually spread (1 rises first)
+const GJ_LABEL={1:"Gangnam 3",2:"Popular Seoul · Bundang",3:"Mid-priced Seoul",4:"Core Gyeonggi"};
+const GJ_AREA={"서울 강남":1,"서울 서초":1,"서울 송파":1,"서울 성동":2,"서울 광진":2,"서울 마포":2,"서울 동작":2,"서울 양천":2,"서울 영등포":2,"성남 분당":2,"서울 성북":3,"서울 종로":3,"서울 구로":3,"서울 관악":3,"서울 동대문":3,"성남 중원":4,"성남 수정":4,"하남":4,"용인 수지":4,"의왕":4,"안양 동안":4,"안양 만안":4,"광명":4};
+function gjCell(area,name){
+  const m=String(area).match(/\(([^)]+)\)/);
+  const g=/오리역/.test(name)?4:GJ_AREA[m?m[1]:area];
+  if(!g) return `<td><span class="na">—</span></td>`;
+  return `<td><span class="gj g${g}">Tier ${g}<small>${GJ_LABEL[g]}</small></span></td>`;
+}
+const VD={best:"◎",ok:"○",mid:"△",bad:"✕"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nvUrl=q=>"https://m.land.naver.com/search/result/"+encodeURIComponent(q);
+const webUrl=q=>"https://search.naver.com/search.naver?query="+encodeURIComponent(q);
+function agentCell(o){
+  if(!o||!o.agent) return `<td><span class="na">—</span></td>`;
+  const g=o.agent;
+  return `<td class="agent" style="font-size:.8rem;white-space:nowrap">${esc(g.name)}${(g.tel||[]).map(t=>`<br><a href="tel:${t.replace(/[^0-9]/g,"")}">${esc(t)}</a>`).join("")}</td>`;
+}
+function links(o){
+  if(o&&o.url) return `<span class="nv"><a href="${esc(o.url)}" target="_blank" rel="noopener">${L.naver}</a></span>`;
+  if(!o||!o.q) return "";
+  const a=o.q.map(q=>`<a href="${webUrl(/아파트$/.test(q)?q:q+" 아파트")}" target="_blank" rel="noopener">${o.q.length>1?esc(q):L.naver}</a>`).join(" · ");
+  return `<span class="nv">${o.q.length>1?L.naver+": ":""}${a}</span>`;
+}
+function priceCell(p,o){
+  if(o&&o.region) return `<td class="price"><span class="tag todo">${L.todo}</span></td>`;
+  if(!p) return `<td class="price"><span class="na">${L.checking}</span></td>`;
+  const line=(k,v)=>v?`<div><span class="k">${k}</span>${v}</div>`:"";
+  let h='<td class="price">';
+  h+=line(L.k.py,esc(p.py))+line(L.k.hh,esc(p.hh||L.checking));
+  h+=line(L.k.ask,p.ask?(p.raw?p.ask:esc(p.ask)):`<span class="na">${L.checking}</span>`);
+  h+=line(L.k.deal,p.deal?p.deal:'<span class="na">—</span>');
+  if(p.memo) h+=`<div class="na">${esc(p.memo)}</div>`;
+  if(p.over) h+=`<span class="tag over">${L.over}</span>`;
+  if(p.small) h+=`<span class="tag small">${L.small}</span>`;
+  return h+'</td>';
+}
+const root=document.getElementById("tiers");root.innerHTML="";
+T.forEach(t=>{
+  const ti=T.indexOf(t)+1;
+  const sec=document.createElement("section");
+  sec.className="tier t"+ti; sec.id=["now","five-years","long-term"][ti-1];
+  let h=`<h2><span class="num">${ti}</span>${esc(t.title)}</h2><p class="sub">${esc(t.sub)}</p><div class="scroll"><table><thead><tr>
+    <th>${L.th.area}</th><th>${L.th.name}</th><th>${L.th.gj}</th>${t.stage?`<th>${L.th.stage}</th>`:""}${t.price?`<th>${L.th.price}</th>`:""}<th class="n">${L.th.n}</th>${t.noSouth?"":`<th class="s">${L.th.s}</th>`}<th>${L.th.v}</th><th>${L.th.ag}</th></tr></thead><tbody>`;
+  t.rows.forEach(r=>{
+    const [area,name,note,a,am,b,bm,v,p,o]=r;
+    let nameCell=esc(name), stageCell="";
+    if(t.stage){
+      const [st,extra]=note.split("|");
+      stageCell=`<td><span class="stage${st===L.stFinal?" final":""}">${esc(st)}</span></td>`;
+      if(extra) nameCell+=`<small>${esc(extra)}</small>`;
+      if(o&&o.region) nameCell+=`<span class="nv"><span class="tag todo">${L.todo}</span></span>`;
+    } else if(note){ nameCell+=`<small>${esc(note)}</small>`; }
+    nameCell+=links(o);
+    h+=`<tr data-v="${v}"><td class="area">${esc(area)}</td><td class="name">${nameCell}</td>${gjCell(area,name)}${stageCell}${t.price?priceCell(p,o):""}
+      <td class="t"><span class="mk ${am}">${MK[am]}</span><span class="m">${a}${L.min}</span></td>
+      ${t.noSouth?"":`<td class="t"><span class="mk ${bm}">${MK[bm]}</span><span class="m">${b}${L.min}</span></td>`}
+      <td><span class="v ${v}">${VD[v]}</span></td>${agentCell(o)}</tr>`;
+  });
+  h+=`</tbody></table><div class="empty">${L.empty}</div></div>`;
+  sec.innerHTML=h; root.appendChild(sec);
+});
+const rules={all:()=>true,best:v=>v==="best",okplus:v=>v==="best"||v==="ok",nobad:v=>v!=="bad"};
+const btns=document.querySelectorAll(".filters button");
+function apply(f){
+  btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f?"true":"false"));
+  document.querySelectorAll("#tiers section").forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll("tbody tr").forEach(tr=>{const ok=rules[f](tr.dataset.v); tr.classList.toggle("hide",!ok); if(ok) shown++;});
+    sec.querySelector(".empty").style.display=shown?"none":"block";
+    sec.querySelector("table").style.display=shown?"":"none";
+  });
+}
+btns.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.f)));
+</script>
+
+
+
+</body></html>

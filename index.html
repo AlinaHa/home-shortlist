@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko"><head><!-- frame-runtime --><!-- /frame-runtime -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>우리 집 후보 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --head:#F6F7F9; --ink:#1B2433; --muted:#5B6678; --line:#E3E7EC;
+  --north:#2F5FA8; --south:#2E8B6E; --link:#2F5FA8;
+  --best:#1F7A5C; --best-bg:#E1F2EA; --ok:#2F6FB5; --ok-bg:#E3EDF8;
+  --mid:#A86F0B; --mid-bg:#FBF0D9; --bad:#B23A34; --bad-bg:#F8E3E1;
+  color-scheme:light only; box-sizing:border-box; background:#FFFFFF;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px); background:#FFFFFF; min-height:100%}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px; margin:0 auto; padding:28px 18px 48px}
+header h1{font-size:1.65rem; font-weight:700; margin:0 0 14px}
+.route{display:flex; align-items:center; gap:10px; font-size:.9rem; margin-bottom:18px; flex-wrap:wrap}
+.route .pin{display:flex; align-items:center; gap:6px; font-weight:600}
+.route .dot{width:10px; height:10px; border-radius:50%}
+.route .n{color:var(--north)} .route .n .dot{background:var(--north)}
+.route .s{color:var(--south)} .route .s .dot{background:var(--south)}
+.route .track{flex:1; min-width:40px; height:2px; background:linear-gradient(90deg,var(--north),var(--south)); border-radius:2px}
+.lede{color:var(--muted); margin:0 0 22px; max-width:64ch}
+.filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.filters button{font:inherit; font-size:.88rem; padding:6px 13px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--north); outline-offset:2px}
+.legend{font-size:.84rem; color:var(--muted); margin:6px 0 30px; line-height:1.9}
+.legend b{font-weight:600}
+section{margin-bottom:40px}
+section h2{font-size:1.15rem; margin:0 0 2px; font-weight:700}
+section .sub{font-size:.86rem; color:var(--muted); margin:0 0 12px}
+.scroll{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+table{width:100%; border-collapse:collapse; min-width:620px; font-size:.9rem}
+th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-size:.8rem; font-weight:600; color:var(--muted); background:var(--head); white-space:nowrap}
+th.n{color:var(--north)} th.s{color:var(--south)}
+td.area{color:var(--muted); white-space:nowrap; font-size:.85rem}
+td.name{font-weight:600; min-width:150px}
+td.name small{display:block; font-weight:400; color:var(--muted); font-size:.8rem}
+td.price{font-size:.84rem; min-width:150px; line-height:1.55}
+td.price .k{color:var(--muted); display:inline-block; min-width:3.2em}
+td.price .na{color:var(--muted)}
+.tag{display:inline-block; font-size:.74rem; padding:1px 6px; border-radius:4px; margin:2px 4px 0 0; font-weight:600}
+.tag.over{background:var(--bad-bg); color:var(--bad)}
+.tag.small{background:var(--mid-bg); color:var(--mid)}
+.tag.todo{background:var(--head); color:var(--muted); border:1px dashed var(--line)}
+.nv{display:block; font-weight:400; font-size:.78rem; margin-top:3px}
+.nv a{color:var(--link); text-decoration:none; border-bottom:1px solid currentColor}
+.nv a:focus-visible{outline:2px solid var(--link); outline-offset:2px}
+td.t{white-space:nowrap; font-variant-numeric:tabular-nums}
+td.t .m{font-size:.82rem; color:var(--muted); margin-left:4px}
+.mk{display:inline-block; width:1.2em; text-align:center; font-weight:700}
+.mk.ok{color:var(--ok)} .mk.mid{color:var(--mid)} .mk.bad{color:var(--bad)}
+.v{display:inline-block; min-width:2.2em; text-align:center; padding:3px 9px; border-radius:6px; font-weight:700}
+.v.best{background:var(--best-bg); color:var(--best)} .v.ok{background:var(--ok-bg); color:var(--ok)}
+.v.mid{background:var(--mid-bg); color:var(--mid)} .v.bad{background:var(--bad-bg); color:var(--bad)}
+.stage{font-size:.8rem; padding:2px 7px; border-radius:5px; border:1px solid var(--line); white-space:nowrap}
+.stage.final{border-color:var(--ink)}
+.gj{display:inline-block; font-size:.78rem; font-weight:700; padding:2px 7px; border-radius:5px; white-space:nowrap}
+.gj small{display:block; font-weight:400; font-size:.7rem; opacity:.85}
+.gj.g1{background:var(--best-bg); color:var(--best)}
+.gj.g2{background:var(--ok-bg); color:var(--ok)}
+.gj.g3{background:var(--mid-bg); color:var(--mid)}
+.gj.g4{background:var(--bad-bg); color:var(--bad)}
+tr.hide{display:none}
+.empty{padding:14px; color:var(--muted); font-size:.88rem; display:none}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 18px 8px}
+.panel p{margin:0 0 12px; max-width:68ch}
+.panel table{min-width:0}
+.tips{counter-reset:tip; list-style:none; padding:0; margin:0}
+.tips li{counter-increment:tip; display:grid; grid-template-columns:2rem 1fr; gap:6px; padding:12px 0; border-bottom:1px solid var(--line)}
+.tips li:last-child{border-bottom:none}
+.tips li::before{content:counter(tip); font-weight:700; color:var(--north); font-size:1.05rem}
+.tips b{display:block; margin-bottom:2px}
+.tips span{color:var(--muted); font-size:.9rem}
+.overview{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:0 0 24px}
+.overview a{display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-left:4px solid var(--tc); border-radius:10px; padding:12px 14px}
+.overview a:focus-visible{outline:2px solid var(--tc); outline-offset:2px}
+.overview .num{display:inline-flex; align-items:center; justify-content:center; width:1.6em; height:1.6em; border-radius:50%; background:var(--tc); color:#fff; font-weight:700; font-size:.85rem; margin-right:6px}
+.overview b{font-size:1rem}
+.overview span.d{display:block; color:var(--muted); font-size:.85rem; margin-top:4px}
+.t1{--tc:#2F5FA8} .t2{--tc:#B7791F} .t3{--tc:#1F7A5C}
+section.tier{border:1px solid var(--line); border-top:5px solid var(--tc); border-radius:12px; padding:18px 16px 16px; margin-bottom:32px}
+section.tier h2{display:flex; align-items:center; gap:8px; font-size:1.25rem}
+section.tier h2 .num{display:inline-flex; align-items:center; justify-content:center; width:1.7em; height:1.7em; border-radius:50%; background:var(--tc); color:#fff; font-size:.9rem}
+section.tier .sub{margin-left:0}
+footer{font-size:.84rem; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; line-height:1.8}
+footer p{margin:0 0 6px; max-width:70ch}
+@media (max-width:520px){ header h1{font-size:1.4rem} .wrap{padding:22px 14px 40px} }
+</style>
+</head>
+<body><a href="en.html" style="position:fixed;top:12px;right:14px;z-index:99;font-size:.85rem;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #ccc;color:#333;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.1)">English</a>
+<div class="wrap">
+  <header>
+    <h1>우리 집 후보 정리</h1>
+    <div class="route" aria-label="출퇴근 기준점">
+      <span class="pin n"><span class="dot"></span>서울과기대</span>
+      <span class="track"></span>
+      <span class="pin s"><span class="dot"></span>삼성전자 화성캠퍼스</span>
+    </div>
+    <p class="lede">두 직장 사이에서 출퇴근이 무리 없는 곳을 금액대별로 정리했어요. 과기대는 차로 1시간, 화성은 셔틀로 1시간 30분이 기준이에요. 가격은 2026년 10~11월 국토부 실거래와 리치고 매물 기준이에요.</p>
+  </header>
+
+    <nav class="overview" aria-label="목록 구성">
+    <a class="t1" href="#now"><span class="num">1</span><b>지금 구매 가능</b><span class="d">10억 이하~경계. 지금 예산으로 살 수 있는 곳</span></a>
+    <a class="t2" href="#five-years"><span class="num">2</span><b>5년 뒤 검토</b><span class="d">약 15억. 첫 집 이후 갈아탈 후보</span></a>
+    <a class="t3" href="#long-term"><span class="num">3</span><b>장기 목표</b><span class="d">1차 20억대, 최종 30억 이상. 최종적으로 가고 싶은 곳</span></a>
+  </nav>
+  <div class="filters" role="group" aria-label="종합 판정으로 거르기">
+    <button type="button" data-f="all" aria-pressed="true">전체</button>
+    <button type="button" data-f="best" aria-pressed="false">◎만</button>
+    <button type="button" data-f="okplus" aria-pressed="false">◎ ○</button>
+    <button type="button" data-f="nobad" aria-pressed="false">✕ 빼고</button>
+  </div>
+  <div class="legend">
+    <b>구간</b> <span class="mk ok">○</span>여유 <span class="mk mid">△</span>출근 시 약간 초과 <span class="mk bad">✕</span>출근 시 많이 초과<br>
+    <b>종합</b> <span class="v best">◎</span> 둘 다 여유 &nbsp;<span class="v ok">○</span> 한쪽만 경계 &nbsp;<span class="v mid">△</span> 양쪽 다 경계 &nbsp;<span class="v bad">✕</span> 한쪽이라도 많이 초과<br>
+    <b>표시</b> <span class="tag over">10억 초과</span> 지금 예산 기준을 넘음 &nbsp;<span class="tag small">500세대 이하</span> 세대 수 팁 기준 미달
+  </div>
+
+  <main id="tiers"><section class="tier t1" id="now"><h2><span class="num">1</span>지금 구매 가능</h2><p class="sub">10억 이하 ~ 경계</p><div class="scroll"><table><thead><tr>
+    <th>구분</th><th>단지</th><th>급지</th><th>가격·규모</th><th class="n">과기대</th><th class="s">화성</th><th>종합</th><th>중개사</th></tr></thead><tbody><tr data-v="ok"><td class="area">성남 중원</td><td class="name">산들마을<span class="nv"><a href="https://naver.me/xk9EqwD3" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>21평 (25평도 있음)</div><div><span class="k">세대</span>1,171세대</div><div><span class="k">매물</span>9.7~11억</div><div><span class="k">실거래</span>10.1억 (10.20)</div><div class="na">25평 시세 약 11.4억</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">90분</span></td>
+      <td><span class="v ok">○</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">금호공인중개사 (유세연)<br><a href="tel:0317085000">031-708-5000</a><br><a href="tel:01041261415">010-4126-1415</a></td></tr><tr data-v="ok"><td class="area">성남 분당</td><td class="name">오리역 일대</td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><span class="tag todo">아파트 추가 조사 필요</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">60~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">성남 분당</td><td class="name">정자 한솔마을주공4단지<small>🆕 새로 추가 · 정자·미금 주공 중 최저가 기준</small><span class="nv"><a href="https://naver.me/58qX380i" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td class="price"><div><span class="k">평형</span>전용 35㎡</div><div><span class="k">세대</span>1,651세대</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span>10억 (6.20)</div><div class="na">6개월 평균 약 9.6억&lt;br&gt;참고: 6단지 37㎡ 약 10.1억 · 5단지 41㎡ 약 11.4억 · 미금 무지개주공12단지 KB 11.7억</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">45~70분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">45~90분</span></td>
+      <td><span class="v mid">△</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">오성공인중개사 (성필남)<br><a href="tel:0317162442">031-716-2442</a><br><a href="tel:01090198738">010-9019-8738</a></td></tr><tr data-v="mid"><td class="area">성남 분당</td><td class="name">무지개마을주공12단지<small>🆕 새로 추가 · 구미동 (미금·오리역)</small><span class="nv"><a href="https://naver.me/5aj1N5CO" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td class="price"><div><span class="k">평형</span>20평 (22~25평도 있음)</div><div><span class="k">세대</span>905세대 · 1995년</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span>10.65억 (8.15)</div><div class="na">단지 최고가 12.5억 (6월) · 전세 약 4.7억</div><span class="tag over">10억 초과</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">90분</span></td>
+      <td><span class="v mid">△</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">성진공인중개사 (최복태)<br><a href="tel:0317124366">031-712-4366</a><br><a href="tel:01033761327">010-3376-1327</a></td></tr><tr data-v="mid"><td class="area">서울 관악</td><td class="name">관악현대<small>🆕 새로 추가 · 봉천동</small><span class="nv"><a href="https://naver.me/Gi089sQu" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g3">3단계<small>서울 중저가</small></span></td><td class="price"><div><span class="k">평형</span>23평 (28·29평도 있음)</div><div><span class="k">세대</span>2,134세대</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span>10.2억 (9.17)</div><div class="na">28평 11.3~11.8억 (8월)</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">75~90분</span></td>
+      <td><span class="v mid">△</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">타임공인중개사 (김용익)<br><a href="tel:0226784949">02-2678-4949</a><br><a href="tel:01036953548">010-3695-3548</a></td></tr><tr data-v="ok"><td class="area">용인 수지</td><td class="name">신정마을 6단지 우성<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%20%EC%9A%B0%EC%84%B16%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>32평</div><div><span class="k">세대</span>443세대</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span>13.8억 (10.30)</div><div class="na">최근 3개월 11.5~13.8억</div><span class="tag over">10억 초과</span><span class="tag small">500세대 이하</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">50~60분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">용인 수지</td><td class="name">신정마을 6단지 진흥<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%EC%A7%84%ED%9D%A56%EB%8B%A8%EC%A7%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>32평</div><div><span class="k">세대</span>414세대</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span>11.8억 (10.16)</div><div class="na">최근 3개월 11~11.8억</div><span class="tag over">10억 초과</span><span class="tag small">500세대 이하</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">50~60분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">용인 수지</td><td class="name">진산마을 성원상떼빌<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%83%81%ED%98%84%EB%8F%99%20%EC%A7%84%EC%82%B0%EB%A7%88%EC%9D%84%20%EC%84%B1%EC%9B%90%EC%83%81%EB%96%BC%EB%B9%8C%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>24평 · 32평</div><div><span class="k">세대</span>확인 중</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span>24평 9.3억 (10.28)<br>32평 9.5억 (10.7)</div><div class="na">최근 3개월 7.5~9.7억</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">50~60분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">용인 수지</td><td class="name">신정1단지주공<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%201%EB%8B%A8%EC%A7%80%20%EC%A3%BC%EA%B3%B5%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>25평</div><div><span class="k">세대</span>1,044세대</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span><span class="na">—</span></div><div class="na">9월 시세 약 12.3억</div><span class="tag over">10억 초과</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">60~90분</span></td>
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">용인 수지</td><td class="name">신정9단지주공<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9A%A9%EC%9D%B8%20%EC%88%98%EC%A7%80%20%EC%8B%A0%EC%A0%95%EB%A7%88%EC%9D%84%209%EB%8B%A8%EC%A7%80%20%EC%A3%BC%EA%B3%B5%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>21평</div><div><span class="k">세대</span>812세대</div><div><span class="k">매물</span>11.3억~</div><div><span class="k">실거래</span>11억 (9.19)</div><span class="tag over">10억 초과</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">60~90분</span></td>
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">용인 수지</td><td class="name">동성1차<small>🆕 새로 추가 · 풍덕천동</small><span class="nv"><a href="https://naver.me/5zUhDlXr" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>23평 (32·51평도 있음)</div><div><span class="k">세대</span>684세대 (23평 288세대)</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span>9.4억 (7.24)</div><div class="na">4~7월 8.2~9.4억 · 전세 최고 5.3억 (10월)</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td><span class="v ok">○</span></td><td class="agent" style="font-size:.8rem;white-space:nowrap">보정역더샵(구포스홈)공인중개사 (정준석)<br><a href="tel:0318916300">031-891-6300</a><br><a href="tel:01042420358">010-4242-0358</a></td></tr><tr data-v="ok"><td class="area">용인 수지</td><td class="name">초입마을</td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><span class="tag todo">아파트 추가 조사 필요</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">용인 수지</td><td class="name">상현동 풍산<small>📞031-276-9700 (양심적, 매물 없음)</small><span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%83%81%ED%98%84%EB%8F%99%20%ED%92%8D%EC%82%B0%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">55~85분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">60~75분</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">용인 수지</td><td class="name">상현동 벽산블루밍<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%83%81%ED%98%84%EB%8F%99%20%EB%B2%BD%EC%82%B0%EB%B8%94%EB%A3%A8%EB%B0%8D%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><div><span class="k">평형</span>33평</div><div><span class="k">세대</span>631세대</div><div><span class="k">매물</span>10억~</div><div><span class="k">실거래</span>10억 (9.4)</div></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">55~85분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">60~75분</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr></tbody></table><div class="empty">이 조건에 맞는 단지가 없어요.</div></div></section><section class="tier t2" id="five-years"><h2><span class="num">2</span>5년 뒤 검토</h2><p class="sub">약 15억 · 종합은 과기대 기준만 반영</p><div class="scroll"><table><thead><tr>
+    <th>구분</th><th>단지</th><th>급지</th><th>가격·규모</th><th class="n">과기대</th><th>종합</th><th>중개사</th></tr></thead><tbody><tr data-v="best"><td class="area">성남 분당</td><td class="name">야탑벽산6단지<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%B1%EB%82%A8%20%EC%95%BC%ED%83%91%EB%8F%99%20%EB%B2%BD%EC%82%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">성남 수정</td><td class="name">신흥역하늘채<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%B1%EB%82%A8%20%EC%8B%A0%ED%9D%A5%EC%97%AD%20%ED%95%98%EB%8A%98%EC%B1%84%20%EB%9E%9C%EB%8D%94%EC%8A%A4%EC%9B%90%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55분</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">하남</td><td class="name">미사강변골든센트로<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EA%B3%A8%EB%93%A0%EC%84%BC%ED%8A%B8%EB%A1%9C%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g4">4단계<small>경기 핵심</small></span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~40분</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 성북</td><td class="name">길음래미안1단지<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B8%B8%EC%9D%8C%EB%89%B4%ED%83%80%EC%9A%B4%201%EB%8B%A8%EC%A7%80%20%EB%9E%98%EB%AF%B8%EC%95%88%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g3">3단계<small>서울 중저가</small></span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">20~35분</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 종로</td><td class="name">독립문극동<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8F%85%EB%A6%BD%EB%AC%B8%EA%B7%B9%EB%8F%99%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g3">3단계<small>서울 중저가</small></span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">30~50분</span></td>
+      
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">서울 구로</td><td class="name">신도림롯데<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%8B%A0%EB%8F%84%EB%A6%BC%EB%A1%AF%EB%8D%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g3">3단계<small>서울 중저가</small></span></td><td class="price"><div><span class="k">평형</span>24평 · 32평</div><div><span class="k">세대</span>718세대</div><div><span class="k">매물</span><span class="na">확인 중</span></div><div><span class="k">실거래</span><span class="na">—</span></div><div class="na">9월 시세 24평 10.8억 · 32평 12.4억</div></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">서울 양천</td><td class="name">신정뉴타운롯데캐슬<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%8B%A0%EC%A0%95%EB%89%B4%ED%83%80%EC%9A%B4%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~80분</span></td>
+      
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr></tbody></table><div class="empty">이 조건에 맞는 단지가 없어요.</div></div></section><section class="tier t3" id="long-term"><h2><span class="num">3</span>장기 목표</h2><p class="sub">1차 20억대 · 최종 30억 이상 · 가격은 송파·도곡우성만 확인, 나머지는 확인 중</p><div class="scroll"><table><thead><tr>
+    <th>구분</th><th>단지</th><th>급지</th><th>단계</th><th>가격·규모</th><th class="n">과기대</th><th class="s">화성</th><th>종합</th><th>중개사</th></tr></thead><tbody><tr data-v="best"><td class="area">서울 강남</td><td class="name">수서삼익<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%88%98%EC%84%9C%EC%82%BC%EC%9D%B5%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">강남데시앙포레<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%EB%8D%B0%EC%8B%9C%EC%95%99%ED%8F%AC%EB%A0%88%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">세곡푸르지오·세곡이편한세상<span class="nv">네이버 부동산: <a href="https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%A1%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">세곡푸르지오</a> · <a href="https://search.naver.com/search.naver?query=%EC%84%B8%EA%B3%A1%20%EC%9D%B4%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">세곡 이편한세상</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~55분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">30~50분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">도곡우성<small>우선</small><span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B0%95%EB%82%A8%20%EB%8F%84%EA%B3%A1%EB%8F%99%20%EC%9A%B0%EC%84%B1%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage">1차</span></td><td class="price"><div><span class="k">평형</span>30평</div><div><span class="k">세대</span>390세대</div><div><span class="k">매물</span>28억~</div><div><span class="k">실거래</span>25억 (7.4)</div><div class="na">10월 시세 약 27.4억</div><span class="tag small">500세대 이하</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">역삼럭키<small>재건축</small><span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%97%AD%EC%82%BC%EB%9F%AD%ED%82%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 송파</td><td class="name">헬리오시티 25평<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%86%A1%ED%8C%8C%20%ED%97%AC%EB%A6%AC%EC%98%A4%EC%8B%9C%ED%8B%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage">1차</span></td><td class="price"><div><span class="k">평형</span>33평 기준</div><div><span class="k">세대</span>9,510세대</div><div><span class="k">매물</span>27.2억~</div><div><span class="k">실거래</span>29억 (8.15)</div><div class="na">25평 가격은 확인 중</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">30~50분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">도곡렉슬<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8F%84%EA%B3%A1%EB%A0%89%EC%8A%AC%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">도곡쌍용예가<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8F%84%EA%B3%A1%EC%8C%8D%EC%9A%A9%EC%98%88%EA%B0%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">선릉~한티역 일대<span class="nv"><span class="tag todo">아파트 추가 조사 필요</span></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="tag todo">아파트 추가 조사 필요</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 강남</td><td class="name">개포자이프레지던스<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B0%9C%ED%8F%AC%EC%9E%90%EC%9D%B4%ED%94%84%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">35~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 송파</td><td class="name">잠실 우성1~3차<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9E%A0%EC%8B%A4%EC%9A%B0%EC%84%B11%2C2%2C3%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><div><span class="k">평형</span>31평</div><div><span class="k">세대</span>1,842세대</div><div><span class="k">매물</span>32.9억~</div><div><span class="k">실거래</span>34.4억 (6.16)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 송파</td><td class="name">엘스·리센츠·트리지움<span class="nv">네이버 부동산: <a href="https://search.naver.com/search.naver?query=%EC%9E%A0%EC%8B%A4%EC%97%98%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">잠실엘스</a> · <a href="https://search.naver.com/search.naver?query=%EB%A6%AC%EC%84%BC%EC%B8%A0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">리센츠</a> · <a href="https://search.naver.com/search.naver?query=%ED%8A%B8%EB%A6%AC%EC%A7%80%EC%9B%80%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">트리지움</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><div><span class="k">평형</span>33평</div><div><span class="k">세대</span>5,678 · 5,563 · 3,696세대</div><div><span class="k">매물</span>엘스 30억~<br>리센츠 32억~<br>트리지움 30억~</div><div><span class="k">실거래</span>엘스 33.3억 (9.12)<br>리센츠 33.6억 (9.29)<br>트리지움 31억 (9.23)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 송파</td><td class="name">레이크팰리스<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%A0%88%EC%9D%B4%ED%81%AC%ED%8C%B0%EB%A6%AC%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><div><span class="k">평형</span>34평</div><div><span class="k">세대</span>2,678세대</div><div><span class="k">매물</span>29억~</div><div><span class="k">실거래</span>30억 (6.23)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 송파</td><td class="name">장미<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%9E%A0%EC%8B%A4%20%EC%9E%A5%EB%AF%B8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><div><span class="k">평형</span>32평 (1차)</div><div><span class="k">세대</span>2,100세대 (1차)</div><div><span class="k">매물</span>32억~</div><div><span class="k">실거래</span>34.8억 (8.29)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 송파</td><td class="name">파크리오<span class="nv"><a href="https://search.naver.com/search.naver?query=%ED%8C%8C%ED%81%AC%EB%A6%AC%EC%98%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><div><span class="k">평형</span>32평</div><div><span class="k">세대</span>6,864세대</div><div><span class="k">매물</span>27.8억~</div><div><span class="k">실거래</span>31.5억 (9.12)</div></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~45분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 서초</td><td class="name">서초푸르지오써밋<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%B4%88%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%EC%8D%A8%EB%B0%8B%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 서초</td><td class="name">래미안리더스원<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%9E%98%EB%AF%B8%EC%95%88%EB%A6%AC%EB%8D%94%EC%8A%A4%EC%9B%90%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 서초</td><td class="name">서초그랑자이<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%B4%88%EA%B7%B8%EB%9E%91%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~65분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 서초</td><td class="name">반포자이<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%98%ED%8F%AC%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="best"><td class="area">서울 서초</td><td class="name">반포써밋<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%98%ED%8F%AC%EC%8D%A8%EB%B0%8B%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v best">◎</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 서초</td><td class="name">임광3차<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B0%B0%20%EC%9E%84%EA%B4%913%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 서초</td><td class="name">방배그랑자이<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B0%B0%EA%B7%B8%EB%9E%91%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 서초</td><td class="name">롯데캐슬아르떼<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%B0%A9%EB%B0%B0%20%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%EC%95%84%EB%A5%B4%EB%96%BC%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 서초</td><td class="name">디에이치방배<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%94%94%EC%97%90%EC%9D%B4%EC%B9%98%EB%B0%A9%EB%B0%B0%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g1">1단계<small>강남3구</small></span></td><td><span class="stage final">최종</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">40~65분</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">45~70분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 광진</td><td class="name">광장극동2차<span class="nv"><a href="https://search.naver.com/search.naver?query=%EA%B4%91%EC%9E%A5%EA%B7%B9%EB%8F%992%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">15~30분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 성동</td><td class="name">서울숲아이파크리버포레1차<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%88%B2%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%A6%AC%EB%B2%84%ED%8F%AC%EB%A0%881%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">20~35분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 성동</td><td class="name">서울숲리버뷰자이<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%88%B2%EB%A6%AC%EB%B2%84%EB%B7%B0%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">20~35분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 성동</td><td class="name">e편한세상옥수파크힐스<span class="nv"><a href="https://search.naver.com/search.naver?query=e%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%EC%98%A5%EC%88%98%ED%8C%8C%ED%81%AC%ED%9E%90%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~40분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 성동</td><td class="name">옥수안래미안<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%98%A5%EC%88%98%20%EB%9E%98%EB%AF%B8%EC%95%88%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">25~40분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 동작</td><td class="name">아크로리버하임<span class="nv"><a href="https://search.naver.com/search.naver?query=%EC%95%84%ED%81%AC%EB%A1%9C%EB%A6%AC%EB%B2%84%ED%95%98%EC%9E%84%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="ok"><td class="area">서울 동작</td><td class="name">흑석한강센트럴<span class="nv"><a href="https://search.naver.com/search.naver?query=%ED%9D%91%EC%84%9D%ED%95%9C%EA%B0%95%EC%84%BC%ED%8A%B8%EB%9F%B4%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">50~75분</span></td>
+      <td><span class="v ok">○</span></td><td><span class="na">—</span></td></tr><tr data-v="mid"><td class="area">서울 영등포</td><td class="name">당산유원2차<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%8B%B9%EC%82%B0%EC%9C%A0%EC%9B%902%EC%B0%A8%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">45~65분</span></td>
+      <td class="t"><span class="mk mid">△</span><span class="m">55~80분</span></td>
+      <td><span class="v mid">△</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">서울 마포</td><td class="name">마포래미안푸르지오<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%A7%88%ED%8F%AC%EB%9E%98%EB%AF%B8%EC%95%88%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">60~85분</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr><tr data-v="bad"><td class="area">서울 마포</td><td class="name">마포그랑자이<span class="nv"><a href="https://search.naver.com/search.naver?query=%EB%A7%88%ED%8F%AC%EA%B7%B8%EB%9E%91%EC%9E%90%EC%9D%B4%20%EC%95%84%ED%8C%8C%ED%8A%B8" target="_blank" rel="noopener">네이버 부동산</a></span></td><td><span class="gj g2">2단계<small>서울 인기·분당</small></span></td><td><span class="stage">1차</span></td><td class="price"><span class="na">확인 중</span></td>
+      <td class="t"><span class="mk ok">○</span><span class="m">40~60분</span></td>
+      <td class="t"><span class="mk bad">✕</span><span class="m">60~85분</span></td>
+      <td><span class="v bad">✕</span></td><td><span class="na">—</span></td></tr></tbody></table><div class="empty">이 조건에 맞는 단지가 없어요.</div></div></section></main>
+
+  <section>
+    <h2>세금 안내</h2>
+    <p class="sub">1주택 실거주, 전용 85㎡ 이하 기준 추정치</p>
+    <div class="panel">
+      <p><b>살 때 (한 번)</b></p>
+      <div class="scroll" style="border:none">
+      <table>
+        <thead><tr><th>항목</th><th>9억 집</th><th>10억 집</th></tr></thead>
+        <tbody>
+          <tr><td>취득세 + 지방교육세 (3.3%)</td><td>약 2,970만</td><td>약 3,300만</td></tr>
+          <tr><td>중개수수료 (상한 기준)</td><td>약 360~450만</td><td>약 500만</td></tr>
+          <tr><td>법무사·등기·채권 등</td><td>약 50~100만</td><td>약 50~100만</td></tr>
+          <tr><td><b>합계</b></td><td><b>약 3,400~3,500만</b></td><td><b>약 3,850~3,900만</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="margin-top:14px">취득세율은 6억 이하 1%, 6~9억은 1~3% 사이에서 비례로 오르고, 9억 초과는 3%예요. 8억이면 취득세가 약 2,050만 원으로 내려가요. 생애최초 구입이면 12억 이하 주택은 취득세를 최대 200만 원 감면받을 수 있어요.</p>
+      <p><b>갖고 있을 때 (매년)</b></p>
+      <p>재산세는 시세 9~10억이면 연 100만 원 안팎이에요. 예를 들어 산들마을 21평은 1주택 실거주 기준 2026년 보유세가 약 52만 원으로 계산돼요. 종부세는 1세대 1주택이면 공시가격 12억 이하는 대상이 아니라서 이 가격대에선 사실상 없어요.</p>
+      <p>매수 부대비용으로 집값의 약 3.5~4%를 따로 준비하세요. 세제 개편안이 국회 심의 중이라 계약 직전에 위택스 계산기나 세무사에게 한 번 더 확인하는 게 좋아요.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tips</h2>
+    <div class="panel">
+      <ol class="tips">
+        <li><div><b>위 아파트 위주로 찾기</b><span>출퇴근과 금액대를 같이 걸러둔 목록이니, 새 단지를 볼 때도 이 기준으로 비교해요.</span></div></li>
+        <li><div><b>대출은 중간에 갚기보다 최대한 모으기</b><span>모은 돈은 다음에 더 비싼 곳으로 옮길 때 쓰는 게 좋아요.</span></div></li>
+        <li><div><b>옮길 땐 지금보다 1.5배 이상 비싼 곳으로</b><span>갈아타는 비용(세금·수수료·이사)을 생각하면 한 번에 충분히 올라가는 게 효율적이에요.</span></div></li>
+        <li><div><b>세대 수는 500세대 초과 추천</b><span>100~200세대 단지는 비추천. 거래가 적어 팔 때 시간이 걸리고 관리비 부담도 커요.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>소요시간은 차량 기준 추정치(평시~평일 출근 시간대)이고, 화성 칸 일부는 직접 확인한 셔틀 시간이에요.</p>
+    <p>가격은 국토부 실거래 신고와 리치고·디아파트 집계 기준이라 실제 호가와 다를 수 있어요. 비어 있는 칸은 아직 확인하지 못한 곳이에요.</p>
+  </footer>
+</div>
+
+<script>
+// row: [구분, 단지, 메모, 과기대분, 과기대판정, 화성분, 화성판정, 종합, 가격, 옵션]
+// 옵션: {q:[네이버 검색어...], region:true}
+const T = [
+  { title:"지금 구매 가능", sub:"10억 이하 ~ 경계", stage:false, price:true, rows:[
+    ["성남 중원","산들마을","","40~65","ok","90","mid","ok",
+      {py:"21평 (25평도 있음)",hh:"1,171세대",ask:"9.7~11억",deal:"10.1억 (10.20)",memo:"25평 시세 약 11.4억"},{q:["성남 여수동 산들마을"],url:"https://naver.me/xk9EqwD3",agent:{name:"금호공인중개사 (유세연)",tel:["031-708-5000","010-4126-1415"]}}],
+    ["성남 분당","오리역 일대","","50~75","mid","60~75","ok","ok",null,{region:true}],
+    ["성남 분당","정자 한솔마을주공4단지","🆕 새로 추가 · 정자·미금 주공 중 최저가 기준","45~70","mid","45~90","mid","mid",
+      {py:"전용 35㎡",hh:"1,651세대",ask:"",deal:"10억 (6.20)",memo:"6개월 평균 약 9.6억<br>참고: 6단지 37㎡ 약 10.1억 · 5단지 41㎡ 약 11.4억 · 미금 무지개주공12단지 KB 11.7억"},{q:["정자동 한솔마을주공4단지"],url:"https://naver.me/58qX380i",agent:{name:"오성공인중개사 (성필남)",tel:["031-716-2442","010-9019-8738"]}}],
+    ["성남 분당","무지개마을주공12단지","🆕 새로 추가 · 구미동 (미금·오리역)","50~75","mid","90","mid","mid",
+      {py:"20평 (22~25평도 있음)",hh:"905세대 · 1995년",ask:"",deal:"10.65억 (8.15)",memo:"단지 최고가 12.5억 (6월) · 전세 약 4.7억",over:true},{url:"https://naver.me/5aj1N5CO",agent:{name:"성진공인중개사 (최복태)",tel:["031-712-4366","010-3376-1327"]}}],
+    ["서울 관악","관악현대","🆕 새로 추가 · 봉천동","50~75","mid","75~90","mid","mid",
+      {py:"23평 (28·29평도 있음)",hh:"2,134세대",ask:"",deal:"10.2억 (9.17)",memo:"28평 11.3~11.8억 (8월)"},{q:["봉천동 관악현대"],url:"https://naver.me/Gi089sQu",agent:{name:"타임공인중개사 (김용익)",tel:["02-2678-4949","010-3695-3548"]}}],
+    ["하남","감일센트레빌","🆕 새로 추가 · 감이동 (송파 마천 생활권)","35~55","ok","50~75","ok","best",
+      {py:"21평 (25·31·35평도 있음)",hh:"589세대 · 2020년",ask:'<a href="https://naver.me/539rxRy7" target="_blank" rel="noopener">10.8억 (1402동 중층)</a>',raw:true,deal:"10.8억 (11.7)",memo:"21평은 9~11월 3건 모두 10.8억 · 25평 매물 12~13억 · 35평 실거래 14.1억 (9월) · 위례선 마천역 도보 14분 (2026년 개통 예정)",over:true},{url:"https://naver.me/G6RzISbD",agent:{name:"아시아공인중개사사무소 (강효순)",tel:["02-477-2777","010-4440-3857"]}}],
+    ["용인 수지","신정마을 6단지 우성","","50~80","mid","50~60","ok","ok",
+      {py:"32평",hh:"443세대",ask:"",deal:"13.8억 (10.30)",memo:"최근 3개월 11.5~13.8억",over:true,small:true},{q:["용인 수지 신정마을 우성6단지 아파트"],web:true}],
+    ["용인 수지","신정마을 6단지 진흥","","50~80","mid","50~60","ok","ok",
+      {py:"32평",hh:"414세대",ask:"",deal:"11.8억 (10.16)",memo:"최근 3개월 11~11.8억",over:true,small:true},{q:["수지 신정마을진흥6단지"]}],
+    ["용인 수지","진산마을 성원상떼빌","","50~80","mid","50~60","ok","ok",
+      {py:"24평 · 32평",hh:"",ask:"",deal:"24평 9.3억 (10.28)<br>32평 9.5억 (10.7)",memo:"최근 3개월 7.5~9.7억"},{q:["용인 상현동 진산마을 성원상떼빌 아파트"],web:true}],
+    ["용인 수지","신정1단지주공","","50~80","mid","60~90","mid","mid",
+      {py:"25평",hh:"1,044세대",ask:"",deal:"",memo:"9월 시세 약 12.3억",over:true},{q:["용인 수지 신정마을 1단지 주공 아파트"],web:true}],
+    ["용인 수지","신정9단지주공","","50~80","mid","60~90","mid","mid",
+      {py:"21평",hh:"812세대",ask:"11.3억~",deal:"11억 (9.19)",memo:"",over:true},{q:["용인 수지 신정마을 9단지 주공 아파트"],web:true}],
+    ["용인 수지","동성1차","🆕 새로 추가 · 풍덕천동","50~80","mid","40~60","ok","ok",
+      {py:"23평 (32·51평도 있음)",hh:"684세대 (23평 288세대)",ask:"",deal:"9.4억 (7.24)",memo:"4~7월 8.2~9.4억 · 전세 최고 5.3억 (10월)"},{q:["수지 풍덕천동 동성1차"],url:"https://naver.me/5zUhDlXr",agent:{name:"보정역더샵(구포스홈)공인중개사 (정준석)",tel:["031-891-6300","010-4242-0358"]}}],
+    ["용인 수지","초입마을","","50~80","mid","25~45","ok","ok",null,{region:true}],
+    ["용인 수지","상현동 풍산","📞031-276-9700 (양심적, 매물 없음)","55~85","bad","60~75","ok","bad",null,{q:["상현동 풍산아파트"]}],
+    ["용인 수지","상현동 벽산블루밍","","55~85","bad","60~75","ok","bad",
+      {py:"33평",hh:"631세대",ask:"10억~",deal:"10억 (9.4)",memo:""},{q:["상현동 벽산블루밍"]}]
+  ]},
+  { title:"5년 뒤 검토", sub:"약 15억 · 종합은 과기대 기준만 반영", stage:false, noSouth:true, price:true, rows:[
+    ["성남 분당","야탑벽산6단지","","40~60","ok","","","best",null,{q:["성남 야탑동 벽산"]}],
+    ["성남 수정","신흥역하늘채","","35~55","ok","","","best",null,{q:["성남 신흥역 하늘채 랜더스원"]}],
+    ["하남","미사강변골든센트로","","25~40","ok","","","best",null,{q:["미사강변골든센트로"]}],
+    ["서울 성북","길음래미안1단지","","20~35","ok","","","best",null,{q:["길음뉴타운 1단지 래미안"]}],
+    ["서울 종로","독립문극동","","30~50","ok","","","best",null,{q:["독립문극동"]}],
+    ["서울 구로","신도림롯데","","50~80","mid","","","mid",
+      {py:"24평 · 32평",hh:"718세대",ask:"",deal:"",memo:"9월 시세 24평 10.8억 · 32평 12.4억"},{q:["신도림롯데"]}],
+    ["서울 양천","신정뉴타운롯데캐슬","","50~80","mid","","","mid",null,{q:["신정뉴타운롯데캐슬"]}]
+  ]},
+  { title:"장기 목표", sub:"1차 20억대 · 최종 30억 이상 · 가격은 송파·도곡우성만 확인, 나머지는 확인 중", stage:true, price:true, rows:[
+    ["서울 강남","수서삼익","1차","35~55","ok","35~55","ok","best",null,{q:["수서삼익"]}],
+    ["서울 강남","강남데시앙포레","1차","35~55","ok","35~55","ok","best",null,{q:["강남데시앙포레"]}],
+    ["서울 강남","세곡푸르지오·세곡이편한세상","1차","35~55","ok","30~50","ok","best",null,{q:["세곡푸르지오","세곡 이편한세상"]}],
+    ["서울 강남","도곡우성","1차|우선","35~60","ok","40~65","ok","best",{py:"30평",hh:"390세대",ask:"28억~",deal:"25억 (7.4)",memo:"10월 시세 약 27.4억",small:true},{q:["강남 도곡동 우성"]}],
+    ["서울 강남","역삼럭키","1차|재건축","35~60","ok","40~65","ok","best",null,{q:["역삼럭키"]}],
+    ["서울 송파","헬리오시티 25평","1차","30~50","ok","40~65","ok","best",{py:"33평 기준",hh:"9,510세대",ask:"27.2억~",deal:"29억 (8.15)",memo:"25평 가격은 확인 중"},{q:["송파 헬리오시티"]}],
+    ["서울 강남","도곡렉슬","최종","35~60","ok","40~65","ok","best",null,{q:["도곡렉슬"]}],
+    ["서울 강남","도곡쌍용예가","최종","35~60","ok","40~65","ok","best",null,{q:["도곡쌍용예가"]}],
+    ["서울 강남","선릉~한티역 일대","최종","35~60","ok","40~65","ok","best",null,{region:true}],
+    ["서울 강남","개포자이프레지던스","최종","35~60","ok","40~60","ok","best",null,{q:["개포자이프레지던스"]}],
+    ["서울 송파","잠실 우성1~3차","최종","25~45","ok","45~70","ok","best",{py:"31평",hh:"1,842세대",ask:"32.9억~",deal:"34.4억 (6.16)",memo:""},{q:["잠실우성1,2,3차"]}],
+    ["서울 송파","엘스·리센츠·트리지움","최종","25~45","ok","45~70","ok","best",{py:"33평",hh:"5,678 · 5,563 · 3,696세대",ask:"엘스 30억~<br>리센츠 32억~<br>트리지움 30억~",deal:"엘스 33.3억 (9.12)<br>리센츠 33.6억 (9.29)<br>트리지움 31억 (9.23)",memo:"",raw:true},{q:["잠실엘스","리센츠","트리지움"]}],
+    ["서울 송파","레이크팰리스","최종","25~45","ok","45~70","ok","best",{py:"34평",hh:"2,678세대",ask:"29억~",deal:"30억 (6.23)",memo:""},{q:["레이크팰리스"]}],
+    ["서울 송파","장미","최종","25~45","ok","45~70","ok","best",{py:"32평 (1차)",hh:"2,100세대 (1차)",ask:"32억~",deal:"34.8억 (8.29)",memo:""},{q:["잠실 장미"]}],
+    ["서울 송파","파크리오","최종","25~45","ok","45~70","ok","best",{py:"32평",hh:"6,864세대",ask:"27.8억~",deal:"31.5억 (9.12)",memo:""},{q:["파크리오"]}],
+    ["서울 서초","서초푸르지오써밋","최종","40~60","ok","40~65","ok","best",null,{q:["서초푸르지오써밋"]}],
+    ["서울 서초","래미안리더스원","최종","40~60","ok","40~65","ok","best",null,{q:["래미안리더스원"]}],
+    ["서울 서초","서초그랑자이","최종","40~60","ok","40~65","ok","best",null,{q:["서초그랑자이"]}],
+    ["서울 서초","반포자이","최종","40~60","ok","45~70","ok","best",null,{q:["반포자이"]}],
+    ["서울 서초","반포써밋","최종","40~60","ok","45~70","ok","best",null,{q:["반포써밋"]}],
+    ["서울 서초","임광3차","1차","40~65","mid","45~70","ok","ok",null,{q:["방배 임광3차"]}],
+    ["서울 서초","방배그랑자이","최종","40~65","mid","45~70","ok","ok",null,{q:["방배그랑자이"]}],
+    ["서울 서초","롯데캐슬아르떼","최종","40~65","mid","45~70","ok","ok",null,{q:["방배 롯데캐슬아르떼"]}],
+    ["서울 서초","디에이치방배","최종","40~65","mid","45~70","ok","ok",null,{q:["디에이치방배"]}],
+    ["서울 광진","광장극동2차","1차","15~30","ok","50~75","mid","ok",null,{q:["광장극동2차"]}],
+    ["서울 성동","서울숲아이파크리버포레1차","1차","20~35","ok","50~75","mid","ok",null,{q:["서울숲아이파크리버포레1차"]}],
+    ["서울 성동","서울숲리버뷰자이","1차","20~35","ok","50~75","mid","ok",null,{q:["서울숲리버뷰자이"]}],
+    ["서울 성동","e편한세상옥수파크힐스","1차","25~40","ok","50~75","mid","ok",null,{q:["e편한세상옥수파크힐스"]}],
+    ["서울 성동","옥수안래미안","1차","25~40","ok","50~75","mid","ok",null,{q:["옥수 래미안"]}],
+    ["서울 동작","아크로리버하임","1차","40~60","ok","50~75","mid","ok",null,{q:["아크로리버하임"]}],
+    ["서울 동작","흑석한강센트럴","1차","40~60","ok","50~75","mid","ok",null,{q:["흑석한강센트럴자이"]}],
+    ["서울 영등포","당산유원2차","1차","45~65","mid","55~80","mid","mid",null,{q:["당산유원2차"]}],
+    ["서울 마포","마포래미안푸르지오","1차","40~60","ok","60~85","bad","bad",null,{q:["마포래미안푸르지오"]}],
+    ["서울 마포","마포그랑자이","1차","40~60","ok","60~85","bad","bad",null,{q:["마포그랑자이"]}]
+  ]}
+];
+const L={todo:"아파트 추가 조사 필요",checking:"확인 중",naver:"네이버 부동산",
+  k:{py:"평형",hh:"세대",ask:"매물",deal:"실거래"},over:"10억 초과",small:"500세대 이하",
+  stFinal:"최종",empty:"이 조건에 맞는 단지가 없어요.",
+  th:{area:"구분",name:"단지",gj:"급지",stage:"단계",price:"가격·규모",n:"과기대",s:"화성",v:"종합",ag:"중개사"},min:"분"};
+const MK={ok:"○",mid:"△",bad:"✕"};
+// 급지 단계: 상승이 번지는 순서 (1이 가장 먼저)
+const GJ_LABEL={1:"강남3구",2:"서울 인기·분당",3:"서울 중저가",4:"경기 핵심"};
+const GJ_AREA={"서울 강남":1,"서울 서초":1,"서울 송파":1,"서울 성동":2,"서울 광진":2,"서울 마포":2,"서울 동작":2,"서울 양천":2,"서울 영등포":2,"성남 분당":2,"서울 성북":3,"서울 종로":3,"서울 구로":3,"서울 관악":3,"서울 동대문":3,"성남 중원":4,"성남 수정":4,"하남":4,"용인 수지":4,"의왕":4,"안양 동안":4,"안양 만안":4,"광명":4};
+const GJ_NAME={"오리역 일대":4};
+function gjCell(area,name){
+  const g=GJ_NAME[name]||GJ_AREA[area];
+  if(!g) return `<td><span class="na">—</span></td>`;
+  return `<td><span class="gj g${g}">${g}단계<small>${GJ_LABEL[g]}</small></span></td>`;
+}
+const VD={best:"◎",ok:"○",mid:"△",bad:"✕"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nvUrl=q=>"https://m.land.naver.com/search/result/"+encodeURIComponent(q);
+const webUrl=q=>"https://search.naver.com/search.naver?query="+encodeURIComponent(q);
+function agentCell(o){
+  if(!o||!o.agent) return `<td><span class="na">—</span></td>`;
+  const g=o.agent;
+  return `<td class="agent" style="font-size:.8rem;white-space:nowrap">${esc(g.name)}${(g.tel||[]).map(t=>`<br><a href="tel:${t.replace(/[^0-9]/g,"")}">${esc(t)}</a>`).join("")}</td>`;
+}
+function links(o){
+  if(o&&o.url) return `<span class="nv"><a href="${esc(o.url)}" target="_blank" rel="noopener">${L.naver}</a></span>`;
+  if(!o||!o.q) return "";
+  const a=o.q.map(q=>`<a href="${webUrl(/아파트$/.test(q)?q:q+" 아파트")}" target="_blank" rel="noopener">${o.q.length>1?esc(q):L.naver}</a>`).join(" · ");
+  return `<span class="nv">${o.q.length>1?L.naver+": ":""}${a}</span>`;
+}
+function priceCell(p,o){
+  if(o&&o.region) return `<td class="price"><span class="tag todo">${L.todo}</span></td>`;
+  if(!p) return `<td class="price"><span class="na">${L.checking}</span></td>`;
+  const line=(k,v)=>v?`<div><span class="k">${k}</span>${v}</div>`:"";
+  let h='<td class="price">';
+  h+=line(L.k.py,esc(p.py))+line(L.k.hh,esc(p.hh||L.checking));
+  h+=line(L.k.ask,p.ask?(p.raw?p.ask:esc(p.ask)):`<span class="na">${L.checking}</span>`);
+  h+=line(L.k.deal,p.deal?p.deal:'<span class="na">—</span>');
+  if(p.memo) h+=`<div class="na">${esc(p.memo)}</div>`;
+  if(p.over) h+=`<span class="tag over">${L.over}</span>`;
+  if(p.small) h+=`<span class="tag small">${L.small}</span>`;
+  return h+'</td>';
+}
+const root=document.getElementById("tiers");root.innerHTML="";
+T.forEach(t=>{
+  const ti=T.indexOf(t)+1;
+  const sec=document.createElement("section");
+  sec.className="tier t"+ti; sec.id=["now","five-years","long-term"][ti-1];
+  let h=`<h2><span class="num">${ti}</span>${esc(t.title)}</h2><p class="sub">${esc(t.sub)}</p><div class="scroll"><table><thead><tr>
+    <th>${L.th.area}</th><th>${L.th.name}</th><th>${L.th.gj}</th>${t.stage?`<th>${L.th.stage}</th>`:""}${t.price?`<th>${L.th.price}</th>`:""}<th class="n">${L.th.n}</th>${t.noSouth?"":`<th class="s">${L.th.s}</th>`}<th>${L.th.v}</th><th>${L.th.ag}</th></tr></thead><tbody>`;
+  t.rows.forEach(r=>{
+    const [area,name,note,a,am,b,bm,v,p,o]=r;
+    let nameCell=esc(name), stageCell="";
+    if(t.stage){
+      const [st,extra]=note.split("|");
+      stageCell=`<td><span class="stage${st===L.stFinal?" final":""}">${esc(st)}</span></td>`;
+      if(extra) nameCell+=`<small>${esc(extra)}</small>`;
+      if(o&&o.region) nameCell+=`<span class="nv"><span class="tag todo">${L.todo}</span></span>`;
+    } else if(note){ nameCell+=`<small>${esc(note)}</small>`; }
+    nameCell+=links(o);
+    h+=`<tr data-v="${v}"><td class="area">${esc(area)}</td><td class="name">${nameCell}</td>${gjCell(area,name)}${stageCell}${t.price?priceCell(p,o):""}
+      <td class="t"><span class="mk ${am}">${MK[am]}</span><span class="m">${a}${L.min}</span></td>
+      ${t.noSouth?"":`<td class="t"><span class="mk ${bm}">${MK[bm]}</span><span class="m">${b}${L.min}</span></td>`}
+      <td><span class="v ${v}">${VD[v]}</span></td>${agentCell(o)}</tr>`;
+  });
+  h+=`</tbody></table><div class="empty">${L.empty}</div></div>`;
+  sec.innerHTML=h; root.appendChild(sec);
+});
+const rules={all:()=>true,best:v=>v==="best",okplus:v=>v==="best"||v==="ok",nobad:v=>v!=="bad"};
+const btns=document.querySelectorAll(".filters button");
+function apply(f){
+  btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f?"true":"false"));
+  document.querySelectorAll("#tiers section").forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll("tbody tr").forEach(tr=>{const ok=rules[f](tr.dataset.v); tr.classList.toggle("hide",!ok); if(ok) shown++;});
+    sec.querySelector(".empty").style.display=shown?"none":"block";
+    sec.querySelector("table").style.display=shown?"":"none";
+  });
+}
+btns.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.f)));
+</script>
+
+
+
+</body></html>
