@@ -265,17 +265,12 @@ footer p{margin:0 0 6px; max-width:70ch}
 // 옵션: {q:[네이버 검색어...], region:true}
 const T = [
   { title:"지금 구매 가능", sub:"10억 이하 ~ 경계", stage:false, price:true, rows:[
-    ["성남 중원","산들마을","","40~65","ok","90","mid","ok",
-      {py:"21평 (25평도 있음)",hh:"1,171세대",ask:"9.7~11억",deal:"10.1억 (10.20)",memo:"25평 시세 약 11.4억"},{q:["성남 여수동 산들마을"],url:"https://naver.me/xk9EqwD3",agent:{name:"금호공인중개사 (유세연)",tel:["031-708-5000","010-4126-1415"]}}],
+    ["성남 중원","산들마을","","40~65","ok","90","mid","ok",{"py":"21평 (25평도 있음)","hh":"1,171세대","ask":"<a href=\"https://fin.land.naver.com/articles/2664427551\" target=\"_blank\" rel=\"noopener\">10.4억 (204동 12층 · 입주 2027.6.25)</a>","deal":"10.1억 (10.20)","memo":"25평 시세 약 11.4억","raw":true},{"q":["성남 여수동 산들마을"],"url":"https://fin.land.naver.com/complexes/107322","agent":{"name":"코아공인중개사사무소 (임정옥)","tel":["031-711-8006","010-2701-5918"]}}],
     ["성남 분당","오리역 일대","","50~75","mid","60~75","ok","ok",null,{region:true}],
-    ["성남 분당","정자 한솔마을주공4단지","🆕 새로 추가 · 정자·미금 주공 중 최저가 기준","45~70","mid","45~90","mid","mid",
-      {py:"전용 35㎡",hh:"1,651세대",ask:"",deal:"10억 (6.20)",memo:"6개월 평균 약 9.6억<br>참고: 6단지 37㎡ 약 10.1억 · 5단지 41㎡ 약 11.4억 · 미금 무지개주공12단지 KB 11.7억"},{q:["정자동 한솔마을주공4단지"],url:"https://naver.me/58qX380i",agent:{name:"오성공인중개사 (성필남)",tel:["031-716-2442","010-9019-8738"]}}],
-    ["성남 분당","무지개마을주공12단지","🆕 새로 추가 · 구미동 (미금·오리역)","50~75","mid","90","mid","mid",
-      {py:"20평 (22~25평도 있음)",hh:"905세대 · 1995년",ask:"",deal:"10.65억 (8.15)",memo:"단지 최고가 12.5억 (6월) · 전세 약 4.7억",over:true},{url:"https://naver.me/5aj1N5CO",agent:{name:"성진공인중개사 (최복태)",tel:["031-712-4366","010-3376-1327"]}}],
-    ["서울 관악","관악현대","🆕 새로 추가 · 봉천동","50~75","mid","75~90","mid","mid",
-      {py:"23평 (28·29평도 있음)",hh:"2,134세대",ask:"",deal:"10.2억 (9.17)",memo:"28평 11.3~11.8억 (8월)"},{q:["봉천동 관악현대"],url:"https://naver.me/Gi089sQu",agent:{name:"타임공인중개사 (김용익)",tel:["02-2678-4949","010-3695-3548"]}}],
-    ["하남","감일센트레빌","🆕 새로 추가 · 감이동 (송파 마천 생활권)","35~55","ok","50~75","ok","best",
-      {py:"21평 (25·31·35평도 있음)",hh:"589세대 · 2020년",ask:'<a href="https://naver.me/539rxRy7" target="_blank" rel="noopener">10.8억 (1402동 중층)</a>',raw:true,deal:"10.8억 (11.7)",memo:"21평은 9~11월 3건 모두 10.8억 · 25평 매물 12~13억 · 35평 실거래 14.1억 (9월) · 위례선 마천역 도보 14분 (2026년 개통 예정)",over:true},{url:"https://naver.me/G6RzISbD",agent:{name:"아시아공인중개사사무소 (강효순)",tel:["02-477-2777","010-4440-3857"]}}],
+    ["성남 분당","정자 한솔마을주공4단지","🆕 새로 추가 · 정자·미금 주공 중 최저가 기준","45~70","mid","45~90","mid","mid",{"py":"전용 35㎡","hh":"1,651세대","ask":"<a href=\"https://fin.land.naver.com/articles/2665162911\" target=\"_blank\" rel=\"noopener\">10.6억 (402동 1층 · 입주 2027.7.15 협의)</a>","deal":"10억 (6.20)","memo":"6개월 평균 약 9.6억<br>참고: 6단지 37㎡ 약 10.1억 · 5단지 41㎡ 약 11.4억 · 미금 무지개주공12단지 KB 11.7억","raw":true},{"q":["정자동 한솔마을주공4단지"],"url":"https://fin.land.naver.com/complexes/7966","agent":{"name":"행복공인중개사 (유정원)","tel":["031-717-5577","010-3372-6769"]}}],
+    ["성남 분당","무지개마을주공12단지","🆕 새로 추가 · 구미동 (미금·오리역)","50~75","mid","90","mid","mid",{"py":"20평 (22~25평도 있음)","hh":"905세대 · 1995년","ask":"<a href=\"https://fin.land.naver.com/articles/2669127106\" target=\"_blank\" rel=\"noopener\">11억 (1204동 6층 · 입주 2027.5.16 협의)</a>","deal":"10.65억 (8.15)","memo":"단지 최고가 12.5억 (6월) · 전세 약 4.7억","over":true,"raw":true},{"url":"https://fin.land.naver.com/complexes/2675","agent":{"name":"대일공인중개사사무소 (배옥남)","tel":["031-711-5100","010-5898-4775"]}}],
+    ["서울 관악","관악현대","🆕 새로 추가 · 봉천동","50~75","mid","75~90","mid","mid",{"py":"23평 (28·29평도 있음)","hh":"2,134세대","ask":"<a href=\"https://fin.land.naver.com/articles/2668937026\" target=\"_blank\" rel=\"noopener\">28평 12억 (121동 4층 · 입주 2027.5.25)</a>","deal":"10.2억 (9.17)","memo":"28평 11.3~11.8억 (8월) · 23평은 5월 이후 입주 매물 없음 (가장 늦은 것 2027.4.28, 10.9억)","raw":true},{"q":["봉천동 관악현대"],"url":"https://fin.land.naver.com/complexes/45","agent":{"name":"성심(현대단지내)공인중개사 (윤데레사)","tel":["02-883-4600","010-8916-5539"]}}],
+    ["하남","감일센트레빌","🆕 새로 추가 · 감이동 (송파 마천 생활권)","35~55","ok","50~75","ok","best",{"py":"21평 (25·31·35평도 있음)","hh":"589세대 · 2020년","ask":"<a href=\"https://fin.land.naver.com/articles/2668887305\" target=\"_blank\" rel=\"noopener\">25평 12억 (1403동 저층 · 입주 2027.10월 초 협의)</a>","raw":true,"deal":"10.8억 (11.7)","memo":"21평은 9~11월 3건 모두 10.8억 · 25평 매물 12~13억 · 35평 실거래 14.1억 (9월) · 위례선 마천역 도보 14분 (2026년 개통 예정) · 21평 매물(10.8억)은 즉시입주라 25평으로 대체","over":true},{"url":"https://fin.land.naver.com/complexes/119358","agent":{"name":"아시아공인중개사사무소 (강효순)","tel":["02-477-2777","010-4440-3857"]}}],
     ["용인 수지","신정마을 6단지 우성","","50~80","mid","50~60","ok","ok",
       {py:"32평",hh:"443세대",ask:"",deal:"13.8억 (10.30)",memo:"최근 3개월 11.5~13.8억",over:true,small:true},{q:["용인 수지 신정마을 우성6단지 아파트"],web:true}],
     ["용인 수지","신정마을 6단지 진흥","","50~80","mid","50~60","ok","ok",
@@ -335,7 +330,7 @@ const T = [
     ["서울 성동","옥수안래미안","1차","25~40","ok","50~75","mid","ok",null,{q:["옥수 래미안"]}],
     ["서울 동작","아크로리버하임","1차","40~60","ok","50~75","mid","ok",null,{q:["아크로리버하임"]}],
     ["서울 동작","흑석한강센트럴","1차","40~60","ok","50~75","mid","ok",null,{q:["흑석한강센트럴자이"]}],
-    ["서울 영등포","당산유원2차","1차","45~65","mid","55~80","mid","mid",null,{q:["당산유원2차"]}],
+    ["서울 영등포","당산유원2차","1차","45~65","mid","55~80","mid","mid",null,{q:["당산 유원제일2차"]}],
     ["서울 마포","마포래미안푸르지오","1차","40~60","ok","60~85","bad","bad",null,{q:["마포래미안푸르지오"]}],
     ["서울 마포","마포그랑자이","1차","40~60","ok","60~85","bad","bad",null,{q:["마포그랑자이"]}]
   ]}
@@ -428,17 +423,12 @@ btns.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.f)));
 
 const T = [
   { title:"Can buy now", sub:"Up to about ₩1B", stage:false, price:true, rows:[
-    ["Seongnam Jungwon (성남 중원)","Sandeul Maeul (산들마을)","","40~65","ok","90","mid","ok",
-      {py:"21 pyeong (25 also available)",hh:"1,171 units",ask:"₩970M–1.1B",deal:"₩1.01B (Oct 20)",memo:"25 pyeong ≈ ₩1.14B"},{q:["성남 여수동 산들마을"],url:"https://naver.me/xk9EqwD3",agent:{name:"Geumho Realty (Yu Se-yeon)",tel:["031-708-5000","010-4126-1415"]}}],
+    ["Seongnam Jungwon (성남 중원)","Sandeul Maeul (산들마을)","","40~65","ok","90","mid","ok",{"py":"21 pyeong (25 also available)","hh":"1,171 units","ask":"<a href=\"https://fin.land.naver.com/articles/2664427551\" target=\"_blank\" rel=\"noopener\">₩1.04B (Bldg 204, fl 12 · move-in Jun 25, 2027)</a>","deal":"₩1.01B (Oct 20)","memo":"25 pyeong ≈ ₩1.14B","raw":true},{"q":["성남 여수동 산들마을"],"url":"https://fin.land.naver.com/complexes/107322","agent":{"name":"Koa Realty (Lim Jeong-ok)","tel":["031-711-8006","010-2701-5918"]}}],
     ["Seongnam Bundang (성남 분당)","Ori Station area (오리역 일대)","","50~75","mid","60~75","ok","ok",null,{region:true}],
-    ["Seongnam Bundang (성남 분당)","Jeongja Hansol Jugong 4 (정자 한솔마을주공4단지)","🆕 Newly added · Cheapest of the Jeongja–Migeum Jugong complexes","45~70","mid","45~90","mid","mid",
-      {py:"35㎡ exclusive",hh:"1,651 units",ask:"",deal:"₩1.0B (Jun 20)",memo:"6-month average ≈ ₩960M · For reference: Complex 6 (37㎡) ≈ ₩1.01B · Complex 5 (41㎡) ≈ ₩1.14B · Migeum Mujigae Jugong 12 KB price ₩1.17B"},{q:["정자동 한솔마을주공4단지"],url:"https://naver.me/58qX380i",agent:{name:"Oseong Realty (Seong Pil-nam)",tel:["031-716-2442","010-9019-8738"]}}],
-    ["Seongnam Bundang (성남 분당)","Mujigae Jugong 12 (무지개마을주공12단지)","🆕 Newly added · Gumi-dong (Migeum–Ori Station)","50~75","mid","90","mid","mid",
-      {py:"20 pyeong (22–25 also available)",hh:"905 units · built 1995",ask:"",deal:"₩1.065B (Aug 15)",memo:"Complex high ₩1.25B (Jun) · Jeonse ≈ ₩470M",over:true},{url:"https://naver.me/5aj1N5CO",agent:{name:"Seongjin Realty (Choi Bok-tae)",tel:["031-712-4366","010-3376-1327"]}}],
-    ["Seoul Gwanak (서울 관악)","Gwanak Hyundai (관악현대)","🆕 Newly added · Bongcheon-dong","50~75","mid","75~90","mid","mid",
-      {py:"23 pyeong (28 & 29 also available)",hh:"2,134 units",ask:"",deal:"₩1.02B (Sep 17)",memo:"28 pyeong ₩1.13–1.18B (Aug)"},{q:["봉천동 관악현대"],url:"https://naver.me/Gi089sQu",agent:{name:"Time Realty (Kim Yong-ik)",tel:["02-2678-4949","010-3695-3548"]}}],
-    ["Hanam (하남)","Gamil Centreville (감일센트레빌)","🆕 Newly added · Gami-dong (next to Macheon, Songpa)","35~55","ok","50~75","ok","best",
-      {py:"21 pyeong (25, 31 & 35 also available)",hh:"589 units · 2020",ask:'<a href="https://naver.me/539rxRy7" target="_blank" rel="noopener">₩1.08B (Bldg 1402, mid floor)</a>',raw:true,deal:"₩1.08B (Nov 7)",memo:"21 pyeong: all 3 sales Sep–Nov at ₩1.08B · 25 pyeong listings ₩1.2–1.3B · 35 pyeong sold ₩1.41B (Sep) · Wirye Line Macheon Stn 14 min walk (opening 2026)",over:true},{url:"https://naver.me/G6RzISbD",agent:{name:"Asia Realty (Kang Hyo-sun)",tel:["02-477-2777","010-4440-3857"]}}],
+    ["Seongnam Bundang (성남 분당)","Jeongja Hansol Jugong 4 (정자 한솔마을주공4단지)","🆕 Newly added · Cheapest of the Jeongja–Migeum Jugong complexes","45~70","mid","45~90","mid","mid",{"py":"35㎡ exclusive","hh":"1,651 units","ask":"<a href=\"https://fin.land.naver.com/articles/2665162911\" target=\"_blank\" rel=\"noopener\">₩1.06B (Bldg 402, fl 1 · move-in Jul 15, 2027, negotiable)</a>","deal":"₩1.0B (Jun 20)","memo":"6-month average ≈ ₩960M · For reference: Complex 6 (37㎡) ≈ ₩1.01B · Complex 5 (41㎡) ≈ ₩1.14B · Migeum Mujigae Jugong 12 KB price ₩1.17B","raw":true},{"q":["정자동 한솔마을주공4단지"],"url":"https://fin.land.naver.com/complexes/7966","agent":{"name":"Haengbok Realty (Yu Jeong-won)","tel":["031-717-5577","010-3372-6769"]}}],
+    ["Seongnam Bundang (성남 분당)","Mujigae Jugong 12 (무지개마을주공12단지)","🆕 Newly added · Gumi-dong (Migeum–Ori Station)","50~75","mid","90","mid","mid",{"py":"20 pyeong (22–25 also available)","hh":"905 units · built 1995","ask":"<a href=\"https://fin.land.naver.com/articles/2669127106\" target=\"_blank\" rel=\"noopener\">₩1.1B (Bldg 1204, fl 6 · move-in May 16, 2027, negotiable)</a>","deal":"₩1.065B (Aug 15)","memo":"Complex high ₩1.25B (Jun) · Jeonse ≈ ₩470M","over":true,"raw":true},{"url":"https://fin.land.naver.com/complexes/2675","agent":{"name":"Daeil Realty (Bae Ok-nam)","tel":["031-711-5100","010-5898-4775"]}}],
+    ["Seoul Gwanak (서울 관악)","Gwanak Hyundai (관악현대)","🆕 Newly added · Bongcheon-dong","50~75","mid","75~90","mid","mid",{"py":"23 pyeong (28 & 29 also available)","hh":"2,134 units","ask":"<a href=\"https://fin.land.naver.com/articles/2668937026\" target=\"_blank\" rel=\"noopener\">28 pyeong ₩1.2B (Bldg 121, fl 4 · move-in May 25, 2027)</a>","deal":"₩1.02B (Sep 17)","memo":"28 pyeong ₩1.13–1.18B (Aug) · No 23-pyeong listing with move-in from May (latest is Apr 28, 2027, ₩1.09B)","raw":true},{"q":["봉천동 관악현대"],"url":"https://fin.land.naver.com/complexes/45","agent":{"name":"Seongsim Realty (Yun Teresa)","tel":["02-883-4600","010-8916-5539"]}}],
+    ["Hanam (하남)","Gamil Centreville (감일센트레빌)","🆕 Newly added · Gami-dong (next to Macheon, Songpa)","35~55","ok","50~75","ok","best",{"py":"21 pyeong (25, 31 & 35 also available)","hh":"589 units · 2020","ask":"<a href=\"https://fin.land.naver.com/articles/2668887305\" target=\"_blank\" rel=\"noopener\">25 pyeong ₩1.2B (Bldg 1403, low fl · move-in early Oct 2027, negotiable)</a>","raw":true,"deal":"₩1.08B (Nov 7)","memo":"21 pyeong: all 3 sales Sep–Nov at ₩1.08B · 25 pyeong listings ₩1.2–1.3B · 35 pyeong sold ₩1.41B (Sep) · Wirye Line Macheon Stn 14 min walk (opening 2026) · The only 21-pyeong listing (₩1.08B) is move-in now, so a 25-pyeong one is linked","over":true},{"url":"https://fin.land.naver.com/complexes/119358","agent":{"name":"Asia Realty (Kang Hyo-sun)","tel":["02-477-2777","010-4440-3857"]}}],
     ["Yongin Suji (용인 수지)","Sinjeong Maeul 6 Woosung (신정마을 6단지 우성)","","50~80","mid","50~60","ok","ok",
       {py:"32 pyeong",hh:"443 units",ask:"",deal:"₩1.38B (Oct 30)",memo:"Last 3 months ₩1.15–1.38B",over:true,small:true},{q:["용인 수지 신정마을 우성6단지 아파트"],web:true}],
     ["Yongin Suji (용인 수지)","Sinjeong Maeul 6 Jinheung (신정마을 6단지 진흥)","","50~80","mid","50~60","ok","ok",
@@ -498,7 +488,7 @@ const T = [
     ["Seoul Seongdong (서울 성동)","Oksu Raemian (옥수안래미안)","Step 1","25~40","ok","50~75","mid","ok",null,{q:["옥수 래미안"]}],
     ["Seoul Dongjak (서울 동작)","Acro River Heim (아크로리버하임)","Step 1","40~60","ok","50~75","mid","ok",null,{q:["아크로리버하임"]}],
     ["Seoul Dongjak (서울 동작)","Heukseok Hangang Central (흑석한강센트럴)","Step 1","40~60","ok","50~75","mid","ok",null,{q:["흑석한강센트럴자이"]}],
-    ["Seoul Yeongdeungpo (서울 영등포)","Dangsan Yuwon 2 (당산유원2차)","Step 1","45~65","mid","55~80","mid","mid",null,{q:["당산유원2차"]}],
+    ["Seoul Yeongdeungpo (서울 영등포)","Dangsan Yuwon 2 (당산유원2차)","Step 1","45~65","mid","55~80","mid","mid",null,{q:["당산 유원제일2차"]}],
     ["Seoul Mapo (서울 마포)","Mapo Raemian Prugio (마포래미안푸르지오)","Step 1","40~60","ok","60~85","bad","bad",null,{q:["마포래미안푸르지오"]}],
     ["Seoul Mapo (서울 마포)","Mapo Grand Xi (마포그랑자이)","Step 1","40~60","ok","60~85","bad","bad",null,{q:["마포그랑자이"]}]
   ]}
