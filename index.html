@@ -21,7 +21,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px); background:#FFFFFF; min-he
 body{margin:0; background:var(--bg); color:var(--ink);
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased}
-.wrap{max-width:960px; margin:0 auto; padding:28px 18px 48px}
+.wrap{max-width:1120px; margin:0 auto; padding:28px 18px 48px}
 header h1{font-size:1.65rem; font-weight:700; margin:0 0 14px}
 .route{display:flex; align-items:center; gap:10px; font-size:.9rem; margin-bottom:18px; flex-wrap:wrap}
 .route .pin{display:flex; align-items:center; gap:6px; font-weight:600}
@@ -55,8 +55,20 @@ td.price .na{color:var(--muted)}
 .tag{display:inline-block; font-size:.74rem; padding:1px 6px; border-radius:4px; margin:2px 4px 0 0; font-weight:600}
 .tag.over{background:var(--bad-bg); color:var(--bad)}
 .tag.small{background:var(--mid-bg); color:var(--mid)}
-.price .cost{margin-top:8px; padding-top:6px; border-top:1px dashed var(--line); font-size:.85rem}
-.price .cost .k{display:block; margin-bottom:2px}
+tr.has-d td{border-bottom:none; padding-bottom:4px}
+tr.detail td{padding:0 12px 14px; font-size:.84rem; line-height:1.55}
+.pgrid{display:grid; grid-template-columns:minmax(150px,.9fr) minmax(220px,1.5fr) minmax(120px,.8fr) minmax(260px,1.6fr); gap:10px 18px; background:var(--head); border-radius:8px; padding:10px 14px}
+.pgrid.nocost{grid-template-columns:minmax(150px,1fr) minmax(220px,2fr) minmax(120px,1fr)}
+.pb{min-width:0}
+.pk{display:block; font-size:.74rem; font-weight:600; color:var(--muted); margin-bottom:2px}
+.pv a{color:var(--link)}
+.sub2{color:var(--muted); font-size:.8rem}
+.ci{margin-bottom:6px} .ci:last-child{margin-bottom:0}
+.ci b{display:block; font-weight:600}
+.ci small{display:block; color:var(--muted); font-size:.76rem; line-height:1.45}
+tr.detail .memo{margin:8px 2px 0; color:var(--muted); font-size:.8rem}
+@media (max-width:860px){ .pgrid,.pgrid.nocost{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .pgrid,.pgrid.nocost{grid-template-columns:1fr} }
 .tag.todo{background:var(--head); color:var(--muted); border:1px dashed var(--line)}
 .nv{display:block; font-weight:400; font-size:.78rem; margin-top:3px}
 .nv a{color:var(--link); text-decoration:none; border-bottom:1px solid currentColor}
@@ -361,19 +373,21 @@ function links(o){
   const a=o.q.map(q=>`<a href="${webUrl(/아파트$/.test(q)?q:q+" 아파트")}" target="_blank" rel="noopener">${o.q.length>1?esc(q):L.naver}</a>`).join(" · ");
   return `<span class="nv">${o.q.length>1?L.naver+": ":""}${a}</span>`;
 }
-function priceCell(p,o){
-  if(o&&o.region) return `<td class="price"><span class="tag todo">${L.todo}</span></td>`;
-  if(!p) return `<td class="price"><span class="na">${L.checking}</span></td>`;
-  const line=(k,v)=>v?`<div><span class="k">${k}</span>${v}</div>`:"";
-  let h='<td class="price">';
-  h+=line(L.k.py,esc(p.py))+line(L.k.hh,esc(p.hh||L.checking));
-  h+=line(L.k.ask,p.ask?(p.raw?p.ask:esc(p.ask)):`<span class="na">${L.checking}</span>`);
-  h+=line(L.k.deal,p.deal?p.deal:'<span class="na">—</span>');
-  if(p.memo) h+=`<div class="na">${esc(p.memo)}</div>`;
-  if(p.over) h+=`<span class="tag over">${L.over}</span>`;
-  if(p.small) h+=`<span class="tag small">${L.small}</span>`;
-  if(p.cost) h+=`<div class="cost"><span class="k">${L.k.cost}</span><div>${p.cost}</div></div>`;
-  return h+'</td>';
+function costHtml(c){
+  return c.split('<br><br>').map(s=>{const i=s.indexOf('<br>'); return i<0?`<div class="ci"><b>${s}</b></div>`:`<div class="ci"><b>${s.slice(0,i)}</b><small>${s.slice(i+4)}</small></div>`;}).join('');
+}
+function detailRow(p,o,n,v){
+  if(!p||(o&&o.region)) return "";
+  const box=(k,v,cls)=>v?`<div class="pb${cls?" "+cls:""}"><span class="pk">${k}</span><div class="pv">${v}</div></div>`:"";
+  let g=box(L.k.py+" · "+L.k.hh, esc(p.py)+(p.hh?`<div class="sub2">${esc(p.hh)}</div>`:""));
+  g+=box(L.k.ask, p.ask?(p.raw?p.ask:esc(p.ask)):`<span class="na">${L.checking}</span>`, "ask");
+  g+=box(L.k.deal, p.deal?p.deal:'<span class="na">—</span>');
+  if(p.cost) g+=box(L.k.cost, costHtml(p.cost), "cost");
+  let tail="";
+  if(p.memo) tail+=`<p class="memo">${esc(p.memo)}</p>`;
+  if(p.over) tail+=`<span class="tag over">${L.over}</span>`;
+  if(p.small) tail+=`<span class="tag small">${L.small}</span>`;
+  return `<tr class="detail" data-v="${v}"><td colspan="${n}"><div class="pgrid${p.cost?"":" nocost"}">${g}</div>${tail}</td></tr>`;
 }
 const root=document.getElementById("tiers-ko");root.innerHTML="";
 T.forEach(t=>{
@@ -381,7 +395,7 @@ T.forEach(t=>{
   const sec=document.createElement("section");
   sec.className="tier t"+ti; sec.id="ko-"+["now","five-years","long-term"][ti-1];
   let h=`<h2><span class="num">${ti}</span>${esc(t.title)}</h2><p class="sub">${esc(t.sub)}</p><div class="scroll"><table><thead><tr>
-    <th>${L.th.area}</th><th>${L.th.name}</th><th>${L.th.gj}</th>${t.stage?`<th>${L.th.stage}</th>`:""}${t.price?`<th>${L.th.price}</th>`:""}<th class="n">${L.th.n}</th>${t.noSouth?"":`<th class="s">${L.th.s}</th>`}<th>${L.th.v}</th><th>${L.th.ag}</th></tr></thead><tbody>`;
+    <th>${L.th.area}</th><th>${L.th.name}</th><th>${L.th.gj}</th>${t.stage?`<th>${L.th.stage}</th>`:""}<th class="n">${L.th.n}</th>${t.noSouth?"":`<th class="s">${L.th.s}</th>`}<th>${L.th.v}</th><th>${L.th.ag}</th></tr></thead><tbody>`;
   t.rows.forEach(r=>{
     const [area,name,note,a,am,b,bm,v,p,o]=r;
     let nameCell=esc(name), stageCell="";
@@ -392,10 +406,12 @@ T.forEach(t=>{
       if(o&&o.region) nameCell+=`<span class="nv"><span class="tag todo">${L.todo}</span></span>`;
     } else if(note){ nameCell+=`<small>${esc(note)}</small>`; }
     nameCell+=links(o);
-    h+=`<tr data-v="${v}"><td class="area">${esc(area)}</td><td class="name">${nameCell}</td>${gjCell(area,name)}${stageCell}${t.price?priceCell(p,o):""}
+    const hasD=t.price&&p&&!(o&&o.region); if(t.price&&!p&&!(o&&o.region)) nameCell+=`<small class="na">${L.checking}</small>`;
+    const ncols=6+(t.stage?1:0)+(t.noSouth?0:1);
+    h+=`<tr data-v="${v}"${hasD?' class="has-d"':""}><td class="area">${esc(area)}</td><td class="name">${nameCell}</td>${gjCell(area,name)}${stageCell}
       <td class="t"><span class="mk ${am}">${MK[am]}</span><span class="m">${a}${L.min}</span></td>
       ${t.noSouth?"":`<td class="t"><span class="mk ${bm}">${MK[bm]}</span><span class="m">${b}${L.min}</span></td>`}
-      <td><span class="v ${v}">${VD[v]}</span></td>${agentCell(o)}</tr>`;
+      <td><span class="v ${v}">${VD[v]}</span></td>${agentCell(o)}</tr>${t.price?detailRow(p,o,ncols,v):""}`;
   });
   h+=`</tbody></table><div class="empty">${L.empty}</div></div>`;
   sec.innerHTML=h; root.appendChild(sec);
@@ -515,19 +531,21 @@ function links(o){
   const a=o.q.map(q=>`<a href="${webUrl(/아파트$/.test(q)?q:q+" 아파트")}" target="_blank" rel="noopener">${o.q.length>1?esc(q):L.naver}</a>`).join(" · ");
   return `<span class="nv">${o.q.length>1?L.naver+": ":""}${a}</span>`;
 }
-function priceCell(p,o){
-  if(o&&o.region) return `<td class="price"><span class="tag todo">${L.todo}</span></td>`;
-  if(!p) return `<td class="price"><span class="na">${L.checking}</span></td>`;
-  const line=(k,v)=>v?`<div><span class="k">${k}</span>${v}</div>`:"";
-  let h='<td class="price">';
-  h+=line(L.k.py,esc(p.py))+line(L.k.hh,esc(p.hh||L.checking));
-  h+=line(L.k.ask,p.ask?(p.raw?p.ask:esc(p.ask)):`<span class="na">${L.checking}</span>`);
-  h+=line(L.k.deal,p.deal?p.deal:'<span class="na">—</span>');
-  if(p.memo) h+=`<div class="na">${esc(p.memo)}</div>`;
-  if(p.over) h+=`<span class="tag over">${L.over}</span>`;
-  if(p.small) h+=`<span class="tag small">${L.small}</span>`;
-  if(p.cost) h+=`<div class="cost"><span class="k">${L.k.cost}</span><div>${p.cost}</div></div>`;
-  return h+'</td>';
+function costHtml(c){
+  return c.split('<br><br>').map(s=>{const i=s.indexOf('<br>'); return i<0?`<div class="ci"><b>${s}</b></div>`:`<div class="ci"><b>${s.slice(0,i)}</b><small>${s.slice(i+4)}</small></div>`;}).join('');
+}
+function detailRow(p,o,n,v){
+  if(!p||(o&&o.region)) return "";
+  const box=(k,v,cls)=>v?`<div class="pb${cls?" "+cls:""}"><span class="pk">${k}</span><div class="pv">${v}</div></div>`:"";
+  let g=box(L.k.py+" · "+L.k.hh, esc(p.py)+(p.hh?`<div class="sub2">${esc(p.hh)}</div>`:""));
+  g+=box(L.k.ask, p.ask?(p.raw?p.ask:esc(p.ask)):`<span class="na">${L.checking}</span>`, "ask");
+  g+=box(L.k.deal, p.deal?p.deal:'<span class="na">—</span>');
+  if(p.cost) g+=box(L.k.cost, costHtml(p.cost), "cost");
+  let tail="";
+  if(p.memo) tail+=`<p class="memo">${esc(p.memo)}</p>`;
+  if(p.over) tail+=`<span class="tag over">${L.over}</span>`;
+  if(p.small) tail+=`<span class="tag small">${L.small}</span>`;
+  return `<tr class="detail" data-v="${v}"><td colspan="${n}"><div class="pgrid${p.cost?"":" nocost"}">${g}</div>${tail}</td></tr>`;
 }
 const root=document.getElementById("tiers-en");root.innerHTML="";
 T.forEach(t=>{
@@ -535,7 +553,7 @@ T.forEach(t=>{
   const sec=document.createElement("section");
   sec.className="tier t"+ti; sec.id="en-"+["now","five-years","long-term"][ti-1];
   let h=`<h2><span class="num">${ti}</span>${esc(t.title)}</h2><p class="sub">${esc(t.sub)}</p><div class="scroll"><table><thead><tr>
-    <th>${L.th.area}</th><th>${L.th.name}</th><th>${L.th.gj}</th>${t.stage?`<th>${L.th.stage}</th>`:""}${t.price?`<th>${L.th.price}</th>`:""}<th class="n">${L.th.n}</th>${t.noSouth?"":`<th class="s">${L.th.s}</th>`}<th>${L.th.v}</th><th>${L.th.ag}</th></tr></thead><tbody>`;
+    <th>${L.th.area}</th><th>${L.th.name}</th><th>${L.th.gj}</th>${t.stage?`<th>${L.th.stage}</th>`:""}<th class="n">${L.th.n}</th>${t.noSouth?"":`<th class="s">${L.th.s}</th>`}<th>${L.th.v}</th><th>${L.th.ag}</th></tr></thead><tbody>`;
   t.rows.forEach(r=>{
     const [area,name,note,a,am,b,bm,v,p,o]=r;
     let nameCell=esc(name), stageCell="";
@@ -546,10 +564,12 @@ T.forEach(t=>{
       if(o&&o.region) nameCell+=`<span class="nv"><span class="tag todo">${L.todo}</span></span>`;
     } else if(note){ nameCell+=`<small>${esc(note)}</small>`; }
     nameCell+=links(o);
-    h+=`<tr data-v="${v}"><td class="area">${esc(area)}</td><td class="name">${nameCell}</td>${gjCell(area,name)}${stageCell}${t.price?priceCell(p,o):""}
+    const hasD=t.price&&p&&!(o&&o.region); if(t.price&&!p&&!(o&&o.region)) nameCell+=`<small class="na">${L.checking}</small>`;
+    const ncols=6+(t.stage?1:0)+(t.noSouth?0:1);
+    h+=`<tr data-v="${v}"${hasD?' class="has-d"':""}><td class="area">${esc(area)}</td><td class="name">${nameCell}</td>${gjCell(area,name)}${stageCell}
       <td class="t"><span class="mk ${am}">${MK[am]}</span><span class="m">${a}${L.min}</span></td>
       ${t.noSouth?"":`<td class="t"><span class="mk ${bm}">${MK[bm]}</span><span class="m">${b}${L.min}</span></td>`}
-      <td><span class="v ${v}">${VD[v]}</span></td>${agentCell(o)}</tr>`;
+      <td><span class="v ${v}">${VD[v]}</span></td>${agentCell(o)}</tr>${t.price?detailRow(p,o,ncols,v):""}`;
   });
   h+=`</tbody></table><div class="empty">${L.empty}</div></div>`;
   sec.innerHTML=h; root.appendChild(sec);
